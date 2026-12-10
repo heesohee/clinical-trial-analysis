@@ -1,0 +1,77 @@
+//!
+// Findings(검사, 활력징후)의 기저치 대비 변화량 표와 Shift 표 기준값을
+// tests/reference/findings/ 에 CSV로 저장한다. Join, Subset, Summary만 쓴다.
+//
+// 규칙
+// - 분석 집단: ADSL의 SAFFL = "Y"
+// - 기저치: 대상자 × 검사별로 --BLFL = "Y" 인 기록의 평균
+// - 방문값: 대상자 × 검사 × VISITNUM 별로 기저치가 아닌 기록의 평균 (VISITNUM 결측 제외)
+// - 변화량: 방문값 - 기저치
+// - 범주(LB만): 값 < 정상 하한이면 LOW, 값 > 정상 상한이면 HIGH, 아니면 NORMAL
+Names Default To Here(1);
+proj = Get Default Directory() || "../";  // 이 스크립트가 있는 jsl 폴더의 상위 = 프로젝트 폴더
+sdtm = proj || "tests/data/";
+adam = proj || "tests/data/";
+out = proj || "tests/reference/findings/";
+msg = "";
+
+adsl = Open(adam || "adsl.csv", invisible);
+pop = adsl << Subset(Rows(adsl << Get Rows Where(:SAFFL == "Y")), Selected columns only(0), invisible);
+
+process = Function({file, px, hasRange},
+	{dt, j, b, base, p, post, m, s, c},
+	dt = Open(sdtm || file || ".csv", invisible);
+	Column(dt, px || "TESTCD") << Set Name("TESTCD");
+	Column(dt, px || "STRESN") << Set Name("RESN");
+	Column(dt, px || "BLFL") << Set Name("BLFL");
+	If(hasRange,
+		Column(dt, px || "STNRLO") << Set Name("RLO");
+		Column(dt, px || "STNRHI") << Set Name("RHI");
+	);
+	j = dt << Join(With(pop), By Matching Columns(:USUBJID = :USUBJID), Merge Same Name Columns(1),
+		Drop multiples(0, 0), Include Nonmatches(0, 0), invisible);
+
+	// 기저치
+	b = j << Subset(Rows(j << Get Rows Where(:BLFL == "Y")), Selected columns only(0), invisible);
+	If(hasRange,
+		base = b << Summary(Group(:USUBJID, :TRT01P, :TESTCD), Mean(:RESN), Mean(:RLO), Mean(:RHI), Link to original data table(0), invisible);
+		Column(base, 6) << Set Name("NRLO");
+		Column(base, 7) << Set Name("NRHI");
+	,
+		base = b << Summary(Group(:USUBJID, :TRT01P, :TESTCD), Mean(:RESN), Link to original data table(0), invisible);
+	);
+	Column(base, 5) << Set Name("BASE");
+	base << Delete Columns(Column(base, 4));
+
+	// 방문값
+	p = j << Subset(Rows(j << Get Rows Where(:BLFL != "Y" & !Is Missing(:VISITNUM))), Selected columns only(0), invisible);
+	post = p << Summary(Group(:USUBJID, :TESTCD, :VISITNUM), Mean(:RESN), Link to original data table(0), invisible);
+	Column(post, 5) << Set Name("AVAL");
+	post << Delete Columns(Column(post, 4));
+
+	// 결합, 변화량
+	m = post << Join(With(base), By Matching Columns(:USUBJID = :USUBJID, :TESTCD = :TESTCD), Merge Same Name Columns(1),
+		Drop multiples(0, 0), Include Nonmatches(0, 0), invisible);
+	m << New Column("CHG", Numeric, Continuous, Formula(:AVAL - :BASE));
+	m << Run Formulas;
+	s = m << Summary(Group(:TRT01P, :TESTCD, :VISITNUM), N(:CHG), Mean(:BASE), Mean(:AVAL), Mean(:CHG),
+		Std Dev(:CHG), Std Err(:CHG), Median(:CHG), Min(:CHG), Max(:CHG), Link to original data table(0), invisible);
+	s << Save(out || file || "_change.csv");
+	Close(s, nosave);
+
+	// Shift 표
+	If(hasRange,
+		m << New Column("BCAT", Character, Nominal, Formula(If(:BASE < :NRLO, "LOW", :BASE > :NRHI, "HIGH", "NORMAL")));
+		m << New Column("PCAT", Character, Nominal, Formula(If(:AVAL < :NRLO, "LOW", :AVAL > :NRHI, "HIGH", "NORMAL")));
+		m << Run Formulas;
+		c = m << Summary(Group(:TRT01P, :TESTCD, :VISITNUM, :BCAT, :PCAT), Link to original data table(0), invisible);
+		c << Save(out || file || "_shift.csv");
+		Close(c, nosave);
+	);
+	Close(m, nosave); Close(post, nosave); Close(p, nosave); Close(base, nosave); Close(b, nosave); Close(j, nosave); Close(dt, nosave);
+);
+
+Try(process("lb", "LB", 1); msg ||= "lb ok\!n", msg ||= "lb FAIL " || Char(exception_msg) || "\!n");
+Try(process("vs", "VS", 0); msg ||= "vs ok\!n", msg ||= "vs FAIL " || Char(exception_msg) || "\!n");
+Close(pop, nosave); Close(adsl, nosave);
+Save Text File(out || "_log.txt", msg);

@@ -1,0 +1,2 @@
+serious ok
+fatal ok

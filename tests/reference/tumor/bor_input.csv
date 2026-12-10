@@ -1,0 +1,401 @@
+USUBJID,TRT01P,BOR,RESPONDER
+EX-001,Drug A,PR,Y
+EX-002,Placebo,SD,N
+EX-003,Drug A,PR,Y
+EX-004,Placebo,SD,N
+EX-005,Drug A,PR,Y
+EX-006,Placebo,PD,N
+EX-007,Drug A,SD,N
+EX-008,Placebo,SD,N
+EX-009,Drug A,NE,N
+EX-010,Placebo,PD,N
+EX-011,Drug A,SD,N
+EX-012,Placebo,SD,N
+EX-013,Drug A,SD,N
+EX-014,Placebo,NE,N
+EX-015,Drug A,NE,N
+EX-016,Placebo,PR,Y
+EX-017,Drug A,SD,N
+EX-018,Placebo,PD,N
+EX-019,Drug A,NE,N
+EX-020,Placebo,PD,N
+EX-021,Drug A,SD,N
+EX-022,Placebo,SD,N
+EX-023,Drug A,SD,N
+EX-024,Placebo,NE,N
+EX-025,Drug A,PR,Y
+EX-026,Placebo,SD,N
+EX-027,Drug A,SD,N
+EX-028,Placebo,PD,N
+EX-029,Drug A,PR,Y
+EX-030,Placebo,PD,N
+EX-031,Drug A,SD,N
+EX-032,Placebo,PD,N
+EX-033,Drug A,SD,N
+EX-034,Placebo,SD,N
+EX-035,Drug A,PR,Y
+EX-036,Placebo,NE,N
+EX-037,Drug A,PR,Y
+EX-038,Placebo,NE,N
+EX-039,Drug A,PR,Y
+EX-040,Placebo,NE,N
+EX-041,Drug A,PR,Y
+EX-042,Placebo,PD,N
+EX-043,Drug A,PR,Y
+EX-044,Placebo,PD,N
+EX-045,Drug A,NE,N
+EX-046,Placebo,PD,N
+EX-047,Drug A,NE,N
+EX-048,Placebo,PD,N
+EX-049,Drug A,PR,Y
+EX-050,Placebo,NE,N
+EX-051,Drug A,NE,N
+EX-052,Placebo,PR,Y
+EX-053,Drug A,PR,Y
+EX-054,Placebo,PD,N
+EX-055,Drug A,PR,Y
+EX-056,Placebo,NE,N
+EX-057,Drug A,PR,Y
+EX-058,Placebo,PD,N
+EX-059,Drug A,PR,Y
+EX-060,Placebo,SD,N
+EX-061,Drug A,SD,N
+EX-062,Placebo,SD,N
+EX-063,Drug A,PR,Y
+EX-064,Placebo,SD,N
+EX-065,Drug A,PR,Y
+EX-066,Placebo,SD,N
+EX-067,Drug A,PR,Y
+EX-068,Placebo,PD,N
+EX-069,Drug A,SD,N
+EX-070,Placebo,SD,N
+EX-071,Drug A,SD,N
+EX-072,Placebo,SD,N
+EX-073,Drug A,SD,N
+EX-074,Placebo,SD,N
+EX-075,Drug A,PR,Y
+EX-076,Placebo,PD,N
+EX-077,Drug A,PR,Y
+EX-078,Placebo,PD,N
+EX-079,Drug A,PR,Y
+EX-080,Placebo,PR,Y
+EX-081,Drug A,SD,N
+EX-082,Placebo,PR,Y
+EX-083,Drug A,NE,N
+EX-084,Placebo,SD,N
+EX-085,Drug A,CR,Y
+EX-086,Placebo,SD,N
+EX-087,Drug A,PR,Y
+EX-088,Placebo,SD,N
+EX-089,Drug A,NE,N
+EX-090,Placebo,PD,N
+EX-091,Drug A,NE,N
+EX-092,Placebo,NE,N
+EX-093,Drug A,PR,Y
+EX-094,Placebo,NE,N
+EX-095,Drug A,SD,N
+EX-096,Placebo,PD,N
+EX-097,Drug A,NE,N
+EX-098,Placebo,PD,N
+EX-099,Drug A,NE,N
+EX-100,Placebo,PD,N
+EX-101,Drug A,NE,N
+EX-102,Placebo,SD,N
+EX-103,Drug A,SD,N
+EX-104,Placebo,PD,N
+EX-105,Drug A,PR,Y
+EX-106,Placebo,SD,N
+EX-107,Drug A,PR,Y
+EX-108,Placebo,NE,N
+EX-109,Drug A,PR,Y
+EX-110,Placebo,PD,N
+EX-111,Drug A,SD,N
+EX-112,Placebo,PD,N
+EX-113,Drug A,SD,N
+EX-114,Placebo,SD,N
+EX-115,Drug A,PR,Y
+EX-116,Placebo,NE,N
+EX-117,Drug A,SD,N
+EX-118,Placebo,SD,N
+EX-119,Drug A,CR,Y
+EX-120,Placebo,SD,N
+EX-121,Drug A,PR,Y
+EX-122,Placebo,SD,N
+EX-123,Drug A,NE,N
+EX-124,Placebo,PR,Y
+EX-125,Drug A,SD,N
+EX-126,Placebo,PD,N
+EX-127,Drug A,SD,N
+EX-128,Placebo,SD,N
+EX-129,Drug A,NE,N
+EX-130,Placebo,PD,N
+EX-131,Drug A,PR,Y
+EX-132,Placebo,SD,N
+EX-133,Drug A,PR,Y
+EX-134,Placebo,SD,N
+EX-135,Drug A,PR,Y
+EX-136,Placebo,NE,N
+EX-137,Drug A,SD,N
+EX-138,Placebo,PD,N
+EX-139,Drug A,PR,Y
+EX-140,Placebo,NE,N
+EX-141,Drug A,SD,N
+EX-142,Placebo,SD,N
+EX-143,Drug A,SD,N
+EX-144,Placebo,SD,N
+EX-145,Drug A,SD,N
+EX-146,Placebo,NE,N
+EX-147,Drug A,SD,N
+EX-148,Placebo,SD,N
+EX-149,Drug A,SD,N
+EX-150,Placebo,PD,N
+EX-151,Drug A,NE,N
+EX-152,Placebo,SD,N
+EX-153,Drug A,SD,N
+EX-154,Placebo,SD,N
+EX-155,Drug A,PR,Y
+EX-156,Placebo,SD,N
+EX-157,Drug A,PR,Y
+EX-158,Placebo,SD,N
+EX-159,Drug A,CR,Y
+EX-160,Placebo,PD,N
+EX-161,Drug A,NE,N
+EX-162,Placebo,SD,N
+EX-163,Drug A,SD,N
+EX-164,Placebo,PD,N
+EX-165,Drug A,PR,Y
+EX-166,Placebo,SD,N
+EX-167,Drug A,SD,N
+EX-168,Placebo,SD,N
+EX-169,Drug A,SD,N
+EX-170,Placebo,SD,N
+EX-171,Drug A,SD,N
+EX-172,Placebo,SD,N
+EX-173,Drug A,PD,N
+EX-174,Placebo,NE,N
+EX-175,Drug A,PD,N
+EX-176,Placebo,PD,N
+EX-177,Drug A,PR,Y
+EX-178,Placebo,SD,N
+EX-179,Drug A,SD,N
+EX-180,Placebo,NE,N
+EX-181,Drug A,PR,Y
+EX-182,Placebo,NE,N
+EX-183,Drug A,CR,Y
+EX-184,Placebo,SD,N
+EX-185,Drug A,NE,N
+EX-186,Placebo,SD,N
+EX-187,Drug A,SD,N
+EX-188,Placebo,SD,N
+EX-189,Drug A,PR,Y
+EX-190,Placebo,SD,N
+EX-191,Drug A,NE,N
+EX-192,Placebo,SD,N
+EX-193,Drug A,PD,N
+EX-194,Placebo,SD,N
+EX-195,Drug A,PR,Y
+EX-196,Placebo,NE,N
+EX-197,Drug A,PR,Y
+EX-198,Placebo,PD,N
+EX-199,Drug A,PR,Y
+EX-200,Placebo,SD,N
+EX-201,Drug A,PR,Y
+EX-202,Placebo,SD,N
+EX-203,Drug A,PR,Y
+EX-204,Placebo,SD,N
+EX-205,Drug A,PR,Y
+EX-206,Placebo,SD,N
+EX-207,Drug A,PR,Y
+EX-208,Placebo,PR,Y
+EX-209,Drug A,PR,Y
+EX-210,Placebo,PD,N
+EX-211,Drug A,PR,Y
+EX-212,Placebo,PD,N
+EX-213,Drug A,PR,Y
+EX-214,Placebo,SD,N
+EX-215,Drug A,PR,Y
+EX-216,Placebo,SD,N
+EX-217,Drug A,PR,Y
+EX-218,Placebo,NE,N
+EX-219,Drug A,SD,N
+EX-220,Placebo,NE,N
+EX-221,Drug A,NE,N
+EX-222,Placebo,PD,N
+EX-223,Drug A,PR,Y
+EX-224,Placebo,PD,N
+EX-225,Drug A,SD,N
+EX-226,Placebo,SD,N
+EX-227,Drug A,PR,Y
+EX-228,Placebo,PD,N
+EX-229,Drug A,PR,Y
+EX-230,Placebo,NE,N
+EX-231,Drug A,NE,N
+EX-232,Placebo,SD,N
+EX-233,Drug A,SD,N
+EX-234,Placebo,SD,N
+EX-235,Drug A,PR,Y
+EX-236,Placebo,PR,Y
+EX-237,Drug A,PR,Y
+EX-238,Placebo,SD,N
+EX-239,Drug A,PR,Y
+EX-240,Placebo,SD,N
+EX-241,Drug A,PD,N
+EX-242,Placebo,PD,N
+EX-243,Drug A,PD,N
+EX-244,Placebo,SD,N
+EX-245,Drug A,CR,Y
+EX-246,Placebo,PD,N
+EX-247,Drug A,NE,N
+EX-248,Placebo,NE,N
+EX-249,Drug A,PR,Y
+EX-250,Placebo,SD,N
+EX-251,Drug A,NE,N
+EX-252,Placebo,SD,N
+EX-253,Drug A,CR,Y
+EX-254,Placebo,SD,N
+EX-255,Drug A,PR,Y
+EX-256,Placebo,SD,N
+EX-257,Drug A,NE,N
+EX-258,Placebo,PD,N
+EX-259,Drug A,PR,Y
+EX-260,Placebo,NE,N
+EX-261,Drug A,PR,Y
+EX-262,Placebo,SD,N
+EX-263,Drug A,PR,Y
+EX-264,Placebo,SD,N
+EX-265,Drug A,PR,Y
+EX-266,Placebo,SD,N
+EX-267,Drug A,PR,Y
+EX-268,Placebo,NE,N
+EX-269,Drug A,PR,Y
+EX-270,Placebo,SD,N
+EX-271,Drug A,PR,Y
+EX-272,Placebo,SD,N
+EX-273,Drug A,SD,N
+EX-274,Placebo,NE,N
+EX-275,Drug A,NE,N
+EX-276,Placebo,SD,N
+EX-277,Drug A,SD,N
+EX-278,Placebo,SD,N
+EX-279,Drug A,SD,N
+EX-280,Placebo,PD,N
+EX-281,Drug A,SD,N
+EX-282,Placebo,PD,N
+EX-283,Drug A,PD,N
+EX-284,Placebo,SD,N
+EX-285,Drug A,NE,N
+EX-286,Placebo,PD,N
+EX-287,Drug A,PR,Y
+EX-288,Placebo,PD,N
+EX-289,Drug A,PR,Y
+EX-290,Placebo,SD,N
+EX-291,Drug A,PR,Y
+EX-292,Placebo,PD,N
+EX-293,Drug A,SD,N
+EX-294,Placebo,PD,N
+EX-295,Drug A,PD,N
+EX-296,Placebo,PR,Y
+EX-297,Drug A,PR,Y
+EX-298,Placebo,SD,N
+EX-299,Drug A,PR,Y
+EX-300,Placebo,PD,N
+EX-301,Drug A,NE,N
+EX-302,Placebo,NE,N
+EX-303,Drug A,NE,N
+EX-304,Placebo,SD,N
+EX-305,Drug A,NE,N
+EX-306,Placebo,PD,N
+EX-307,Drug A,PR,Y
+EX-308,Placebo,SD,N
+EX-309,Drug A,PR,Y
+EX-310,Placebo,SD,N
+EX-311,Drug A,PR,Y
+EX-312,Placebo,PD,N
+EX-313,Drug A,NE,N
+EX-314,Placebo,PD,N
+EX-315,Drug A,PR,Y
+EX-316,Placebo,PD,N
+EX-317,Drug A,PD,N
+EX-318,Placebo,SD,N
+EX-319,Drug A,PR,Y
+EX-320,Placebo,NE,N
+EX-321,Drug A,NE,N
+EX-322,Placebo,SD,N
+EX-323,Drug A,PR,Y
+EX-324,Placebo,PR,Y
+EX-325,Drug A,SD,N
+EX-326,Placebo,PD,N
+EX-327,Drug A,NE,N
+EX-328,Placebo,SD,N
+EX-329,Drug A,PR,Y
+EX-330,Placebo,SD,N
+EX-331,Drug A,SD,N
+EX-332,Placebo,SD,N
+EX-333,Drug A,NE,N
+EX-334,Placebo,PD,N
+EX-335,Drug A,SD,N
+EX-336,Placebo,PR,Y
+EX-337,Drug A,SD,N
+EX-338,Placebo,PD,N
+EX-339,Drug A,SD,N
+EX-340,Placebo,PR,Y
+EX-341,Drug A,SD,N
+EX-342,Placebo,SD,N
+EX-343,Drug A,PR,Y
+EX-344,Placebo,PD,N
+EX-345,Drug A,SD,N
+EX-346,Placebo,SD,N
+EX-347,Drug A,PR,Y
+EX-348,Placebo,SD,N
+EX-349,Drug A,PR,Y
+EX-350,Placebo,SD,N
+EX-351,Drug A,PR,Y
+EX-352,Placebo,SD,N
+EX-353,Drug A,NE,N
+EX-354,Placebo,SD,N
+EX-355,Drug A,PD,N
+EX-356,Placebo,PD,N
+EX-357,Drug A,SD,N
+EX-358,Placebo,PR,Y
+EX-359,Drug A,PR,Y
+EX-360,Placebo,NE,N
+EX-361,Drug A,PR,Y
+EX-362,Placebo,SD,N
+EX-363,Drug A,CR,Y
+EX-364,Placebo,PD,N
+EX-365,Drug A,SD,N
+EX-366,Placebo,SD,N
+EX-367,Drug A,NE,N
+EX-368,Placebo,SD,N
+EX-369,Drug A,PR,Y
+EX-370,Placebo,SD,N
+EX-371,Drug A,PR,Y
+EX-372,Placebo,PR,Y
+EX-373,Drug A,PR,Y
+EX-374,Placebo,NE,N
+EX-375,Drug A,PR,Y
+EX-376,Placebo,PR,Y
+EX-377,Drug A,SD,N
+EX-378,Placebo,SD,N
+EX-379,Drug A,PR,Y
+EX-380,Placebo,PR,Y
+EX-381,Drug A,SD,N
+EX-382,Placebo,NE,N
+EX-383,Drug A,PR,Y
+EX-384,Placebo,SD,N
+EX-385,Drug A,NE,N
+EX-386,Placebo,PD,N
+EX-387,Drug A,PD,N
+EX-388,Placebo,NE,N
+EX-389,Drug A,SD,N
+EX-390,Placebo,SD,N
+EX-391,Drug A,NE,N
+EX-392,Placebo,SD,N
+EX-393,Drug A,PD,N
+EX-394,Placebo,PD,N
+EX-395,Drug A,SD,N
+EX-396,Placebo,SD,N
+EX-397,Drug A,PR,Y
+EX-398,Placebo,PD,N
+EX-399,Drug A,NE,N
+EX-400,Placebo,SD,N

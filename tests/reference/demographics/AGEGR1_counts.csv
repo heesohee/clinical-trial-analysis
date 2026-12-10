@@ -1,0 +1,7 @@
+﻿TRT01P,AGEGR1,행 수
+Drug A,< 65,229
+Drug A,>= 65,64
+Placebo,< 65,233
+Placebo,>= 65,59
+Screen Failure,< 65,13
+Screen Failure,>= 65,2

@@ -1,0 +1,57 @@
+//!
+// 대상자 흐름과 노출 요약의 JMP 기준값을 tests/reference/disposition/, tests/reference/exposure/ 에
+// CSV로 저장한다. Join, Subset, Summary만 쓴다.
+//
+// 대상자 흐름
+// - 대상: ADSL의 모든 대상자
+// - DS에서 DSCAT = "DISPOSITION EVENT" 인 기록을 투여군 × DSDECOD 로 센다 (대상자는 한 번만)
+// 노출 요약
+// - 대상: ADSL의 SAFFL = "Y"
+// - 대상자별: 투여 기록 수, 첫 투여 시험일 = Min(EXSTDY), 마지막 투여 시험일 = Max(EXENDY),
+//   투여 기간(일) = 마지막 - 첫 + 1, 평균 용량 = Mean(EXDOSE), 최대 용량 = Max(EXDOSE)
+// - 군별: 투여 기간의 요약 통계, 평균 용량의 평균, 기록 수의 평균
+Names Default To Here(1);
+proj = Get Default Directory() || "../";  // 이 스크립트가 있는 jsl 폴더의 상위 = 프로젝트 폴더
+sdtm = proj || "tests/data/";
+adam = proj || "tests/data/";
+root = proj || "tests/reference/";
+msg = "";
+adsl = Open(adam || "adsl.csv", invisible);
+
+Try(
+	out = root || "disposition/";
+	d = adsl << Summary(Group(:TRT01P), Link to original data table(0), invisible);
+	d << Save(out || "denominators.csv"); Close(d, nosave);
+	ds = Open(sdtm || "ds.csv", invisible);
+	j = ds << Join(With(adsl), By Matching Columns(:USUBJID = :USUBJID), Merge Same Name Columns(1),
+		Drop multiples(0, 0), Include Nonmatches(0, 0), invisible);
+	t = j << Subset(Rows(j << Get Rows Where(:DSCAT == "DISPOSITION EVENT")), Selected columns only(0), invisible);
+	s1 = t << Summary(Group(:TRT01P, :DSDECOD, :USUBJID), Link to original data table(0), invisible);
+	s2 = s1 << Summary(Group(:TRT01P, :DSDECOD), Link to original data table(0), invisible);
+	s2 << Save(out || "by_term.csv");
+	Close(s2, nosave); Close(s1, nosave); Close(t, nosave); Close(j, nosave); Close(ds, nosave);
+	msg ||= "disposition ok\!n";
+, msg ||= "disposition FAIL " || Char(exception_msg) || "\!n");
+
+Try(
+	out = root || "exposure/";
+	pop = adsl << Subset(Rows(adsl << Get Rows Where(:SAFFL == "Y")), Selected columns only(0), invisible);
+	ex = Open(sdtm || "ex.csv", invisible);
+	s = ex << Summary(Group(:USUBJID), Min(:EXSTDY), Max(:EXENDY), Mean(:EXDOSE), Max(:EXDOSE), Link to original data table(0), invisible);
+	Column(s, 2) << Set Name("NREC");
+	Column(s, 3) << Set Name("FIRSTDY");
+	Column(s, 4) << Set Name("LASTDY");
+	Column(s, 5) << Set Name("AVGDOSE");
+	Column(s, 6) << Set Name("MAXDOSE");
+	j = s << Join(With(pop), By Matching Columns(:USUBJID = :USUBJID), Merge Same Name Columns(1),
+		Drop multiples(0, 0), Include Nonmatches(0, 0), invisible);
+	j << New Column("DUR", Numeric, Continuous, Formula(:LASTDY - :FIRSTDY + 1));
+	j << Run Formulas;
+	subj = j << Subset(All Rows, Columns(:USUBJID, :TRT01P, :NREC, :FIRSTDY, :LASTDY, :DUR, :AVGDOSE, :MAXDOSE), invisible);
+	subj << Save(out || "subjects.csv");
+	a = j << Summary(Group(:TRT01P), N(:DUR), Mean(:DUR), Std Dev(:DUR), Median(:DUR), Min(:DUR), Max(:DUR),
+		Mean(:AVGDOSE), Mean(:NREC), Link to original data table(0), invisible);
+	a << Save(out || "by_arm.csv");
+	msg ||= "exposure ok rows=" || Char(N Rows(j)) || "\!n";
+, msg ||= "exposure FAIL " || Char(exception_msg) || "\!n");
+Save Text File(root || "disposition/_log.txt", msg);

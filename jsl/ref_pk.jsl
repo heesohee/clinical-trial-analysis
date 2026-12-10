@@ -1,0 +1,44 @@
+//!
+// 약동학(비구획 분석)의 JMP 기준값을 tests/reference/pk/ 에 저장한다.
+// 입력: tests/data/pc.csv (가상 자료). 대상자 120명, 시점 10개(0~24시간). 마지막 3개 시점은 8, 12, 24시간.
+//
+// - cmax_auc.csv: 대상자별 최고 농도(Summary의 Max)와 AUClast
+//   (수식 열로 구한 사다리꼴 넓이를 Summary로 합산. 시간은 PCTPTNUM)
+// - lambda_z.tsv: 대상자별 마지막 3개 시점의 log(농도) 대 시간 직선 적합
+//   (Bivariate 플랫폼의 Fit Line, By 대상자). 절편, 기울기, 기울기의 표준오차, R²
+Names Default To Here(1);
+proj = Get Default Directory() || "../";  // 이 스크립트가 있는 jsl 폴더의 상위 = 프로젝트 폴더
+out = proj || "tests/reference/pk/";
+msg = "";
+pc = Open(proj || "tests/data/pc.csv", invisible);
+
+Try(
+	pc << New Column("SEG", Numeric, Continuous, Formula(
+		If(Row() == 1 | :USUBJID != Lag(:USUBJID, 1), 0,
+			(:PCTPTNUM - Lag(:PCTPTNUM, 1)) * (:PCSTRESN + Lag(:PCSTRESN, 1)) / 2)
+	));
+	pc << Run Formulas;
+	s = pc << Summary(Group(:USUBJID), Max(:PCSTRESN), Sum(:SEG), Link to original data table(0), invisible);
+	Column(s, 3) << Set Name("CMAX");
+	Column(s, 4) << Set Name("AUCLAST");
+	s << Save(out || "cmax_auc.csv"); Close(s, nosave);
+	msg ||= "cmax/auc ok\!n";
+, msg ||= "cmax/auc FAIL " || Char(exception_msg) || "\!n");
+
+Try(
+	tail = pc << Subset(Rows(pc << Get Rows Where(:PCTPTNUM >= 8)), Selected columns only(0), invisible);
+	tail << New Column("LOGC", Numeric, Continuous, Formula(Log(:PCSTRESN)));
+	tail << Run Formulas;
+	biv = tail << Bivariate(Y(:LOGC), X(:PCTPTNUM), Fit Line, By(:USUBJID), invisible);
+	txt = "index\!tintercept\!tslope\!tslope_se\!trsquare\!n";
+	For(i = 1, i <= N Items(biv), i++,
+		r = Report(biv[i]);
+		pe = r["Parameter Estimates"][Table Box(1)] << Get As Matrix;
+		sf = r["Summary of Fit"][Table Box(1)] << Get As Matrix;
+		txt ||= Char(i) || "\!t" || Format(pe[1, 1], "Best", 17) || "\!t" || Format(pe[2, 1], "Best", 17) || "\!t"
+			|| Format(pe[2, 2], "Best", 17) || "\!t" || Format(sf[1], "Best", 17) || "\!n";
+	);
+	Save Text File(out || "lambda_z.tsv", txt);
+	msg ||= "lambda ok n=" || Char(N Items(biv)) || "\!n";
+, msg ||= "lambda FAIL " || Char(exception_msg) || "\!n");
+Save Text File(out || "_log.txt", msg);

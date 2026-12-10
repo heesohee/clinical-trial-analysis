@@ -1,0 +1,430 @@
+---
+title: "임상시험 분석 보고서"
+subtitle: "대상자 구성, 노출, 이상반응, 검사·활력징후, 유효성, 약동학"
+date: today
+lang: ko
+format:
+  html:
+    toc: true
+    toc-location: left
+    toc-depth: 3
+    toc-title: "목차"
+    number-sections: true
+    code-fold: true
+    code-summary: "코드 보기"
+    embed-resources: true
+    theme: cosmo
+    df-print: kable
+    html-math-method: plain
+    fig-align: center
+execute:
+  echo: true
+  warning: false
+jupyter: python3
+---
+
+```{python}
+#| tags: [parameters]
+# 보고서 설정. 내 자료로 만들 때는 이 값들만 바꾸면 된다.
+# 명령줄에서 바꾸려면: quarto render report/clinical_report.qmd -P data_dir:/내/자료/폴더 -P treatment:"Drug A"
+data_dir = "../examples"   # CSV 파일이 있는 폴더 (이 문서 기준 상대 경로 또는 절대 경로)
+by = "TRT01P"              # 대상자 표(ADSL)의 투여군 열
+by_tte = "TRTP"            # 사건 발생 시간 표(ADTTE)의 투여군 열
+treatment = "Drug A"       # 시험군
+control = "Placebo"        # 대조군
+pk_dose = 100.0            # 약동학 용량 (청소율 계산에 사용)
+```
+
+```{python}
+#| label: setup
+#| code-summary: "준비 코드 보기"
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import plotly.express as px
+import plotly.io as pio
+from IPython.display import Markdown, display
+
+sys.path.insert(0, str(Path("..") / "src"))
+from ctanalysis.ae_risk import ae_risk_report
+from ctanalysis.demographics import demographics_distribution
+from ctanalysis.disposition import disposition_summary
+from ctanalysis.exposure import exposure_summary
+from ctanalysis.findings import findings_summary, shift_matrix
+from ctanalysis.hys_law import QUADRANTS, hys_law_screening
+from ctanalysis.labels import LABELS
+from ctanalysis.pk import pk_analysis
+from ctanalysis.serious_ae import serious_ae_report
+from ctanalysis.survival import survival_analysis
+from ctanalysis.teae import teae_summary
+from ctanalysis.tumor import RESPONSES, tumor_response
+
+pio.renderers.default = "notebook"          # 그림을 문서 안에 담는다 (인터넷 없이도 열림)
+COLORS = ["#ff4b4b", "#0068c9", "#29b09d", "#8b5cf6"]
+PLOT = dict(template="plotly_white", color_discrete_sequence=COLORS)
+DATA = Path(data_dir)
+
+
+def load(name: str) -> pd.DataFrame | None:
+    """자료 폴더에서 CSV를 읽는다. 파일이 없으면 None (그 절은 건너뛴다)."""
+    path = DATA / f"{name}.csv"
+    return pd.read_csv(path, low_memory=False) if path.exists() else None
+
+
+def table(df: pd.DataFrame, digits: int = 2, rename: dict | None = None, head: int | None = None) -> None:
+    """표를 한글 열 이름으로 보여 준다."""
+    d = (df.head(head) if head else df).copy()
+    for c in d.select_dtypes("float").columns:      # 정수뿐인 열은 소수점 없이 보여 준다
+        if d[c].notna().any() and (d[c].dropna() % 1 == 0).all():
+            d[c] = d[c].astype("Int64")
+    names = {c: LABELS[c][0] for c in d.columns if c in LABELS} | (rename or {})
+    display(Markdown(d.rename(columns=names).to_markdown(index=False, floatfmt=f".{digits}f", missingval="")))
+    if head and len(df) > head:
+        display(Markdown(f"*전체 {len(df)}행 중 {head}행만 표시*"))
+
+
+def note(text: str) -> None:
+    display(Markdown(text))
+
+
+def skip(*names: str) -> bool:
+    """필요한 파일이 없으면 안내를 쓰고 True를 돌려준다."""
+    missing = [n for n in names if TABLES.get(n) is None]
+    if missing:
+        note(f"> `{', '.join(m + '.csv' for m in missing)}` 파일이 없어 이 절은 건너뜁니다.")
+    return bool(missing)
+
+
+FILES = {"adsl": "대상자 표", "ds": "시험 종료 기록", "ex": "투여 기록", "adae": "이상반응 표", "lb": "검사 표",
+         "vs": "활력징후 표", "adtte": "사건 발생 시간 표", "tr": "종양 크기 표", "pc": "혈중 농도 표"}
+TABLES = {name: load(name) for name in FILES}
+adsl = TABLES["adsl"]
+# 투여받은 대상자만 (Screen Failure 등 제외)
+treated = adsl[adsl[by].isin([treatment, control])]
+```
+
+# 개요 {.unnumbered}
+
+이 보고서는 임상시험 자료를 결과보고서의 국제 기준(ICH E3)이 정한 순서로 분석한 것입니다. 각 절은 **무엇을 보는지 → 결과 → 읽는 법** 순서로 되어 있습니다. 절마다 "코드 보기"를 누르면 계산에 쓴 코드가 나옵니다.
+
+```{python}
+#| label: overview
+rows = [{"파일": f"{name}.csv", "내용": label, "행 수": len(TABLES[name]) if TABLES[name] is not None else "없음",
+         "대상자 수": TABLES[name]["USUBJID"].nunique() if TABLES[name] is not None else ""}
+        for name, label in FILES.items()]
+table(pd.DataFrame(rows))
+n = treated.groupby(by)["USUBJID"].nunique()
+note(f"비교하는 군은 **{treatment}** ({n.get(treatment, 0)}명)과 **{control}** ({n.get(control, 0)}명)입니다. "
+     f"자료 폴더: `{data_dir}`")
+```
+
+# 시험 대상자
+
+누가 시험에 참여했고, 비교할 군들이 처음부터 비슷했는지 확인합니다 (ICH E3 10.1, 11.2).
+
+## 대상자 흐름
+
+시험을 끝까지 마친 대상자와 도중에 중단한 대상자를 사유별로 셉니다.
+
+```{python}
+#| label: disposition
+if not skip("ds"):
+    res = disposition_summary(TABLES["ds"], treated, by=by)
+    fig = px.bar(res["overall"], x="percent", y=by, color="status", orientation="h", text="subjects",
+                 labels={"percent": "비율 (%)", by: "", "status": ""},
+                 color_discrete_map={"완료": "#29b09d", "중단": "#ff4b4b"}, template="plotly_white")
+    fig.update_layout(height=230, margin=dict(t=10, b=10))
+    fig.show()
+    table(res["by_term"], 1)
+    done = res["overall"][res["overall"]["status"] == "완료"].set_index(by)["percent"]
+    note(f"**읽는 법.** 시험을 마친 비율은 {treatment} {done.get(treatment, 0):.1f}%, {control} {done.get(control, 0):.1f}%입니다. "
+         "중단 비율이 한 군에서 뚜렷이 높으면 사유별 표에서 어떤 사유가 많은지 봅니다.")
+```
+
+## 인구통계
+
+나이, 성별 같은 기본 특성이 군 사이에 고르게 나뉘었는지 봅니다.
+
+```{python}
+#| label: demographics
+cont = [c for c in ["AGE"] if c in treated.columns]
+cat = [c for c in ["SEX", "RACE", "AGEGR1"] if c in treated.columns]
+res = demographics_distribution(treated, by=by, continuous=cont, categorical=cat)
+tests = []
+for v, r in res["continuous"].items():
+    note(f"**{v} — 군별 요약 통계**")
+    table(r["summary"])
+    tests.append({"변수": v, "검정": "일원분산분석", "p값": r["anova"]["p_value"].iloc[0]})
+for v, r in res["categorical"].items():
+    note(f"**{v} — 군별 빈도**")
+    table(r["counts"], 1)
+    tests.append({"변수": v, "검정": "카이제곱 (Pearson)", "p값": r["tests"]["pearson_p"]})
+note("**군 사이 차이 검정**")
+table(pd.DataFrame(tests), 4)
+low = [t["변수"] for t in tests if t["p값"] < 0.05]
+note("**읽는 법.** p값이 0.05보다 크면 군 사이 차이가 뚜렷하지 않은 것, 즉 군이 고르게 나뉜 것입니다. "
+     + (f"이 자료에서는 {', '.join(low)}에서 p값이 0.05보다 작습니다." if low else "이 자료에서는 모든 변수의 p값이 0.05보다 큽니다."))
+```
+
+# 노출
+
+대상자들이 시험약을 얼마나 오래, 얼마나 많이 투여받았는지 확인합니다 (ICH E3 12.1). 이상반응 발생률을 해석하는 바탕이 됩니다.
+
+```{python}
+#| label: exposure
+if not skip("ex"):
+    res = exposure_summary(TABLES["ex"], adsl, by=by)
+    table(res["by_arm"], 1)
+    fig = px.box(res["subjects"], x="duration", y=by, color=by, points="all",
+                 labels={"duration": "투여 기간 (일)", by: ""}, **PLOT)
+    fig.update_layout(height=280, margin=dict(t=10, b=10), showlegend=False)
+    fig.show()
+    table(res["categories"], 1)
+    note("**읽는 법.** 투여 기간은 마지막 투여일 − 첫 투여일 + 1입니다. 두 군의 투여 기간이 비슷해야 이상반응 발생률을 "
+         "그대로 비교할 수 있습니다.")
+```
+
+# 이상반응
+
+투여 후에 생긴 좋지 않은 증상(이상반응)이 얼마나 흔한지, 시험약 때문에 늘었는지 확인합니다 (ICH E3 12.2, 12.3).
+
+## TEAE 요약
+
+투여 시작 후 발생한 이상반응(TEAE)을 겪은 대상자 수와 건수입니다.
+
+```{python}
+#| label: teae
+NAMES = {"any": "TEAE 1건 이상", "serious": "중대한 TEAE", "severe": "중증 TEAE", "related": "약물 관련 TEAE",
+         "withdrawn": "투여 중단으로 이어진 TEAE", "fatal": "사망으로 이어진 TEAE"}
+if not skip("adae"):
+    res = teae_summary(TABLES["adae"], adsl, by=by)
+    note("**개요**")
+    table(res["overview"].assign(category=lambda d: d["category"].map(NAMES)), 1)
+    note("**기관계 분류(SOC)별**")
+    table(res["by_soc"], 1)
+    note("**읽는 법.** 대상자 수는 사람 수, 건수는 발생 횟수입니다. 비율(%)은 안전성 분석 집단의 군별 대상자 수로 나눈 값입니다.")
+```
+
+## 이상반응별 위험 비교
+
+이상반응마다 시험군과 대조군의 발생률을 비교합니다.
+
+```{python}
+#| label: ae-risk
+if not skip("adae"):
+    risk = ae_risk_report(TABLES["adae"], adsl, treatment=treatment, control=control, by=by).sort_values("fisher_p")
+    plot = risk[risk["rr_lo"].notna()].head(15).iloc[::-1]
+    fig = px.scatter(plot, x="rr", y="AEDECOD", log_x=True, error_x=plot["rr_hi"] - plot["rr"],
+                     error_x_minus=plot["rr"] - plot["rr_lo"],
+                     labels={"rr": f"상대위험 (1보다 크면 {treatment}에서 더 많이 발생)", "AEDECOD": ""}, **PLOT)
+    fig.add_vline(x=1, line_dash="dash", line_color="#7a7d8c")
+    fig.update_layout(height=120 + 28 * len(plot), margin=dict(t=10, b=10))
+    fig.show()
+    cols = ["AEDECOD", "n_trt", "pct_trt", "n_ctl", "pct_ctl", "rd", "rr", "rr_lo", "rr_hi", "fisher_p", "fisher_fdr_p"]
+    table(risk[cols], 3, head=15)
+    sig = risk[risk["fisher_fdr_p"] < 0.05]
+    note(f"**읽는 법.** 상대위험이 2면 {treatment}에서 2배 많이 생긴 것입니다. 가로선(신뢰구간)이 점선(1)에 걸치지 않으면 "
+         f"차이가 유의합니다. 여러 이상반응을 한꺼번에 검정하므로 보정 p값을 봅니다. 보정 p값이 0.05보다 작은 이상반응은 "
+         f"{len(sig)}개입니다" + (f": {', '.join(sig['AEDECOD'])}." if len(sig) else "."))
+```
+
+## 중대한 이상반응과 사망
+
+```{python}
+#| label: serious-ae
+if not skip("adae"):
+    for kind, title in [("serious", "중대한 이상반응"), ("fatal", "사망으로 이어진 이상반응")]:
+        res = serious_ae_report(TABLES["adae"], adsl, kind=kind, by=by)
+        note(f"**{title} — 군별 요약**")
+        table(res["summary"], 1)
+        if res["listing"].empty:
+            note("해당하는 이상반응이 없습니다.")
+            continue
+        note(f"**{title} — 이상반응명별**")
+        table(res["by_pt"].sort_values("subjects", ascending=False), 1, head=10)
+    note("**읽는 법.** 첫 발생일은 대상자마다 가장 먼저 생긴 날(첫 투여일 = 1)입니다. 투여 초기에 몰려 있는지 봅니다.")
+```
+
+# 검사·활력징후
+
+혈액 검사 수치나 혈압 같은 측정값이 투여 전에 비해 어떻게 변했는지 확인합니다 (ICH E3 12.4, 12.5).
+
+## 기저치 대비 변화량
+
+```{python}
+#| label: findings
+def change_plot(res: dict, tests: list[str], title: str) -> None:
+    chg = res["change"][res["change"]["TESTCD"].isin(tests)]
+    fig = px.line(chg, x="VISITNUM", y="chg_mean", color=by, error_y="chg_sem", markers=True, facet_col="TESTCD",
+                  facet_col_wrap=3, labels={"VISITNUM": "방문", "chg_mean": "변화량 평균 (± 표준오차)", by: "투여군"}, **PLOT)
+    fig.add_hline(y=0, line_dash="dash", line_color="#7a7d8c")
+    fig.update_yaxes(matches=None, showticklabels=True)
+    fig.update_layout(height=300 * (1 + (len(tests) - 1) // 3), margin=dict(t=40, b=10), title_text=title)
+    fig.show()
+
+
+lb_res = vs_res = None
+if TABLES["lb"] is not None:
+    lb_res = findings_summary(TABLES["lb"], adsl, prefix="LB", by=by)
+    change_plot(lb_res, sorted(lb_res["change"]["TESTCD"].unique())[:6], "검사")
+if TABLES["vs"] is not None:
+    vs_res = findings_summary(TABLES["vs"], adsl, prefix="VS", by=by)
+    change_plot(vs_res, sorted(vs_res["change"]["TESTCD"].unique())[:6], "활력징후")
+    last = vs_res["change"]["VISITNUM"].max()
+    note(f"**활력징후 — 마지막 방문({last:g})의 변화량**")
+    table(vs_res["change"][vs_res["change"]["VISITNUM"] == last])
+note("**읽는 법.** 변화량 평균이 0(점선)보다 크면 투여 전보다 올라간 것, 작으면 내려간 것입니다. 두 군의 선이 벌어지면 "
+     "시험약의 영향일 수 있습니다. 세로 막대(표준오차)가 겹치면 차이가 뚜렷하지 않은 것입니다.")
+```
+
+## 정상범위 기준 이동 (Shift 표)
+
+투여 전 정상이던 수치가 마지막 방문 때 정상범위를 벗어난 대상자 수입니다. 행이 투여 전, 열이 마지막 방문입니다.
+
+```{python}
+#| label: shift
+if lb_res is not None and "shift" in lb_res:
+    shift = lb_res["shift"]
+    last = shift["VISITNUM"].max()
+    rows = []
+    for test in sorted(shift["TESTCD"].unique()):
+        for level in [treatment, control]:
+            m = shift_matrix(shift, level, test, last, by=by)
+            rows.append({"검사": test, "투여군": level, "평가 대상자 수": int(m.to_numpy().sum()),
+                         "정상 → 낮음": int(m.loc["NORMAL", "LOW"]), "정상 → 높음": int(m.loc["NORMAL", "HIGH"]),
+                         "정상 유지": int(m.loc["NORMAL", "NORMAL"])})
+    table(pd.DataFrame(rows))
+    note(f"**읽는 법.** 방문 {last:g} 기준입니다. '정상 → 높음'이 한 군에서 뚜렷이 많은 검사가 있으면 그 수치를 올리는 약일 수 있습니다.")
+else:
+    note("> 정상범위가 있는 검사 표가 없어 이 절은 건너뜁니다.")
+```
+
+## 간독성 스크리닝
+
+간 검사 수치(ALT, AST, 빌리루빈)가 함께 크게 오른 대상자를 찾습니다 (Hy's Law).
+
+```{python}
+#| label: liver
+if not skip("lb"):
+    res = hys_law_screening(TABLES["lb"], adsl, by=by)
+    fig = px.scatter(res["subjects"], x="AT", y="BILI", color=by, symbol="QUADRANT", hover_data=["USUBJID"],
+                     log_x=True, log_y=True, category_orders={"QUADRANT": QUADRANTS},
+                     labels={"AT": "ALT·AST 최고값 (정상 상한의 배수)", "BILI": "빌리루빈 최고값 (정상 상한의 배수)",
+                             by: "투여군", "QUADRANT": "사분면"}, **PLOT)
+    fig.add_vline(x=3, line_dash="dash", line_color="#7a7d8c")
+    fig.add_hline(y=2, line_dash="dash", line_color="#7a7d8c")
+    fig.update_layout(height=430, margin=dict(t=10, b=10))
+    fig.show()
+    table(res["quadrants"], 1)
+    if len(res["cases"]):
+        note("**Hy's Law 후보**")
+        table(res["cases"])
+    note(f"**읽는 법.** 점 하나가 대상자 1명입니다. 오른쪽 위(ALT·AST ≥ 3배이고 빌리루빈 ≥ 2배)가 약물성 간손상이 의심되는 "
+         f"영역입니다. 후보는 {len(res['cases'])}명입니다. 최고값은 검사마다 따로 구하므로, 같은 시기에 올랐는지는 원자료에서 확인해야 합니다.")
+```
+
+# 유효성
+
+시험약이 효과가 있었는지 확인합니다 (ICH E3 11.4).
+
+## 생존분석
+
+사건(사망, 질병 진행 등)이 생기기까지의 시간을 군별로 비교합니다.
+
+```{python}
+#| label: survival
+if not skip("adtte"):
+    res = survival_analysis(TABLES["adtte"], by=by_tte, control=control)
+    levels = sorted(TABLES["adtte"][by_tte].unique())
+    curve = pd.concat([pd.DataFrame({by_tte: levels, "time": 0.0, "survival": 1.0}),
+                       res["curves"][[by_tte, "time", "survival"]]]).sort_values([by_tte, "time"])
+    fig = px.line(curve, x="time", y="survival", color=by_tte, line_shape="hv",
+                  labels={"time": "시간", "survival": "사건을 겪지 않은 비율", by_tte: "투여군"}, **PLOT)
+    fig.add_hline(y=0.5, line_dash="dot", line_color="#7a7d8c")
+    fig.update_layout(height=400, margin=dict(t=10, b=10), yaxis_range=[0, 1.02])
+    fig.show()
+    table(res["summary"].drop(columns=["q25", "q75"]).rename(columns={"events": "event_count"}), 1)
+    table(res["tests"], 4)
+    hr = res["cox"]["hazard_ratios"]
+    table(hr, 3)
+    h = hr.iloc[0]
+    note(f"**읽는 법.** 곡선이 위에 있는 군이 사건이 늦게 생긴 것입니다. 위험비(HR) {h['hr']:.2f}는 {h['group']}의 사건 위험이 "
+         f"{control}보다 {abs(1 - h['hr']) * 100:.0f}% {'낮다' if h['hr'] < 1 else '높다'}는 뜻입니다 "
+         f"(95% 신뢰구간 {h['hr_lower']:.2f}~{h['hr_upper']:.2f}). 신뢰구간이 1을 포함하지 않으면 차이가 유의합니다.")
+```
+
+## 종양 반응
+
+종양 크기가 투여 전보다 얼마나 줄었는지로 반응을 판정합니다 (RECIST 1.1의 표적 병변 기준).
+
+```{python}
+#| label: tumor
+if not skip("tr"):
+    tr = TABLES["tr"]
+    res = tumor_response(tr, treated[treated["USUBJID"].isin(tr["USUBJID"])], by=by, control=control)
+    wf = res["subjects"].dropna(subset=["best_pchg"]).sort_values("best_pchg", ascending=False).reset_index(drop=True)
+    wf["순서"] = range(1, len(wf) + 1)
+    colors = {"CR": "#0f9d58", "PR": "#29b09d", "SD": "#f4b400", "PD": "#ff4b4b", "NE": "#9aa0ab"}
+    fig = px.bar(wf, x="순서", y="best_pchg", color="BOR", facet_col=by, category_orders={"BOR": RESPONSES},
+                 color_discrete_map=colors, template="plotly_white",
+                 labels={"best_pchg": "기저치 대비 최대 변화율 (%)", "순서": "대상자 (변화율 순)", "BOR": "최고 반응"})
+    fig.add_hline(y=-30, line_dash="dash", line_color="#7a7d8c")
+    fig.add_hline(y=20, line_dash="dash", line_color="#7a7d8c")
+    fig.update_xaxes(matches=None)
+    fig.update_layout(height=400, margin=dict(t=30, b=10), bargap=0.1)
+    fig.show()
+    table(res["rates"], 1)
+    table(res["counts"], 1)
+    c = res["comparison"].iloc[0]
+    note(f"**읽는 법.** 막대 하나가 대상자 1명이고, 아래로 내려갈수록 종양이 많이 줄어든 것입니다. ORR(객관적 반응률)은 "
+         f"CR + PR의 비율입니다. {c['group']}의 ORR이 {control}보다 {abs(c['rd']) * 100:.1f}%p "
+         f"{'높습니다' if c['rd'] > 0 else '낮습니다'} (Fisher 정확검정 p = {c['fisher_p']:.4f}).")
+```
+
+# 약동학
+
+약이 몸 안에서 얼마나 흡수되고 얼마나 빨리 없어지는지 확인합니다.
+
+```{python}
+#| label: pk
+PK = {"cmax": "Cmax (최고 농도)", "tmax": "Tmax (최고 농도 도달 시간)", "auc_last": "AUClast (노출량)",
+      "auc_inf": "AUCinf (외삽 노출량)", "half_life": "반감기", "cl_f": "CL/F (청소율)", "vz_f": "Vz/F (분포용적)"}
+if not skip("pc"):
+    res = pk_analysis(TABLES["pc"], adsl, by=by, dose=pk_dose)
+    fig = px.line(res["profile"], x="PCTPTNUM", y="mean", color=by, error_y="std", markers=True,
+                  labels={"PCTPTNUM": "투여 후 시간", "mean": "평균 농도 (± 표준편차)", by: "군"}, **PLOT)
+    fig.update_layout(height=380, margin=dict(t=10, b=10))
+    fig.show()
+    table(res["summary"].assign(parameter=lambda d: d["parameter"].map(PK)), 3)
+    p = res["parameters"]
+    note(f"**읽는 법.** 가장 높은 점이 Cmax, 곡선 아래 넓이가 AUC(노출량)입니다. 반감기는 농도가 절반으로 줄어드는 시간입니다. "
+         f"대상자 {len(p)}명 중 마지막 구간의 직선 적합이 나쁜(R² < 0.8) 대상자는 {(p['r2'] < 0.8).sum()}명, "
+         f"외삽 비율이 20%를 넘는 대상자는 {(p['auc_extrap_pct'] > 20).sum()}명입니다.")
+```
+
+# 방법 {.unnumbered}
+
+| 분석 | 방법 |
+|---|---|
+| 인구통계 | 연속형은 일원분산분석, 범주형은 Pearson 카이제곱 검정 |
+| TEAE | 안전성 분석 집단(SAFFL = Y)에서 첫 투여일 이후(AESTDY ≥ 1)에 시작한 이상반응. 한 대상자는 같은 이상반응에서 한 번만 센다 |
+| 이상반응 위험 비교 | 위험차(Wald 신뢰구간), 상대위험(로그 변환 신뢰구간), Fisher 정확검정, Benjamini-Hochberg 보정 |
+| 변화량 | 기저치 = 기저치 표시 기록의 평균, 방문값 = 같은 방문 기록의 평균 |
+| 간독성 스크리닝 | 투여 후 최고값 ÷ 정상 상한. ALT·AST ≥ 3배, 빌리루빈 ≥ 2배, ALP < 2배 |
+| 생존분석 | Kaplan-Meier 추정, Log-rank·Wilcoxon 검정, Cox 비례위험 모형(Breslow 동점 처리) |
+| 종양 반응 | RECIST 1.1의 표적 병변 기준. 최고 반응은 확정을 요구하지 않는다. 반응률 신뢰구간은 Clopper-Pearson |
+| 약동학 | 비구획 분석. AUC는 선형 사다리꼴, 소실 속도 상수는 마지막 3개 시점의 로그-선형 회귀 |
+
+계산은 `src/ctanalysis`의 함수로 했고, 결과를 통계 프로그램 JMP Clinical 19.2.1의 출력과 비교해 검증했습니다. 종양 반응의 판정 규칙은 JMP와 비교하지 못했습니다. 도구별 검증 범위는 `docs/tools/`의 문서에 있습니다.
+
+```{python}
+#| label: session
+#| code-summary: "실행 환경 보기"
+import platform
+import plotly
+import scipy
+note(f"Python {platform.python_version()} · pandas {pd.__version__} · numpy {np.__version__} · "
+     f"scipy {scipy.__version__} · plotly {plotly.__version__}")
+```

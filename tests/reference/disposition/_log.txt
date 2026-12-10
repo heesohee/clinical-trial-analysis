@@ -1,0 +1,2 @@
+disposition ok
+exposure ok rows=585

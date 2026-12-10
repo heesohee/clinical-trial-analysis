@@ -1,0 +1,14 @@
+[project]
+name = "ctanalysis"
+version = "0.1.0"
+description = "Web-based clinical trial analysis toolkit (Streamlit app + Quarto report) for CDISC ADaM/SDTM data, validated against JMP Clinical"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "scipy"]
+
+[project.optional-dependencies]
+web = ["streamlit", "plotly"]
+report = ["plotly", "jupyter", "tabulate"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

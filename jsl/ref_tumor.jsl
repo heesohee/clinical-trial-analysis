@@ -1,0 +1,46 @@
+//!
+// 종양 반응의 JMP 기준값을 tests/reference/tumor/ 에 저장한다.
+// 입력은 가상 자료다: tests/data/tr.csv 와, Python이 판정한 대상자별 최고 반응
+// (tests/reference/tumor/bor_input.csv). 판정 규칙(RECIST) 자체는 JMP로 계산하지 않는다.
+//
+// - best_change.csv: 대상자별 기저치(Summary 평균), 기저치 후 최솟값(Summary 최솟값), 최대 감소율(수식 열)
+// - counts.csv: 투여군 × 최고 반응 대상자 수 (Summary)
+// - orr_tests.txt: 투여군 × 반응 여부 분할표의 Fisher 정확검정, 위험도 차이, 승산비 (Contingency)
+Names Default To Here(1);
+proj = Get Default Directory() || "../";  // 이 스크립트가 있는 jsl 폴더의 상위 = 프로젝트 폴더
+root = proj;
+out = root || "tests/reference/tumor/";
+msg = "";
+
+Try(
+	tr = Open(root || "tests/data/tr.csv", invisible);
+	b = tr << Subset(Rows(tr << Get Rows Where(:TRBLFL == "Y")), Selected columns only(0), invisible);
+	base = b << Summary(Group(:USUBJID), Mean(:TRSTRESN), Link to original data table(0), invisible);
+	Column(base, 3) << Set Name("BASE");
+	base << Delete Columns(Column(base, 2));
+	p = tr << Subset(Rows(tr << Get Rows Where(:TRBLFL != "Y")), Selected columns only(0), invisible);
+	post = p << Summary(Group(:USUBJID), Min(:TRSTRESN), Link to original data table(0), invisible);
+	Column(post, 2) << Set Name("NVISITS");
+	Column(post, 3) << Set Name("MINPOST");
+	m = post << Join(With(base), By Matching Columns(:USUBJID = :USUBJID), Merge Same Name Columns(1),
+		Drop multiples(0, 0), Include Nonmatches(0, 0), invisible);
+	m << New Column("BESTPCHG", Numeric, Continuous, Formula(100 * (:MINPOST - :BASE) / :BASE));
+	m << Run Formulas;
+	s = m << Subset(All Rows, Columns(:USUBJID, :NVISITS, :BASE, :MINPOST, :BESTPCHG), invisible);
+	s << Save(out || "best_change.csv");
+	msg ||= "best change ok rows=" || Char(N Rows(s)) || "\!n";
+, msg ||= "best change FAIL " || Char(exception_msg) || "\!n");
+
+Try(
+	bor = Open(out || "bor_input.csv", invisible);
+	c = bor << Summary(Group(:TRT01P, :BOR), Link to original data table(0), invisible);
+	c << Save(out || "counts.csv");
+	ct = bor << Contingency(Y(:RESPONDER), X(:TRT01P), Fisher's Exact Test(1), Risk Difference(1), Odds Ratio(1), invisible);
+	r = Report(ct);
+	txt = "fisher\!n" || Char(r["Tests"][Table Box(3)] << Get As Matrix) || "\!n";
+	txt ||= "risk_difference\!n" || Char(r["Risk Difference"][Table Box(1)] << Get As Matrix) || "\!n";
+	txt ||= "odds_ratio\!n" || Char(r["Odds Ratio"][Table Box(1)] << Get As Matrix) || "\!n";
+	Save Text File(out || "orr_tests.txt", txt);
+	msg ||= "counts/tests ok\!n";
+, msg ||= "counts/tests FAIL " || Char(exception_msg) || "\!n");
+Save Text File(out || "_log.txt", msg);

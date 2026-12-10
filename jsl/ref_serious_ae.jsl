@@ -1,0 +1,44 @@
+//!
+// 사망·중대한 이상반응의 JMP 기준값을 tests/reference/serious_ae/ 에 CSV로 저장한다.
+// Join, Subset, Summary만 쓴다.
+//
+// 규칙
+// - 분석 집단: ADSL의 SAFFL = "Y". TEAE: AESTDY >= 1
+// - serious: AESER = "Y" 인 TEAE, fatal: AEOUT = "FATAL" 인 TEAE
+// - 이상반응명별: 투여군 × AEBODSYS × AEDECOD 의 대상자 수(한 번만)와 건수
+// - 첫 발생일: 대상자별 AESTDY 의 최솟값. 군별로 대상자 수, 평균, 중앙값, 최소, 최대
+Names Default To Here(1);
+proj = Get Default Directory() || "../";  // 이 스크립트가 있는 jsl 폴더의 상위 = 프로젝트 폴더
+src = proj || "tests/data/";
+out = proj || "tests/reference/serious_ae/";
+msg = "";
+adsl = Open(src || "adsl.csv", invisible);
+adae = Open(src || "adae.csv", invisible);
+pop = adsl << Subset(Rows(adsl << Get Rows Where(:SAFFL == "Y")), Selected columns only(0), invisible);
+j = adae << Join(With(pop), By Matching Columns(:USUBJID = :USUBJID), Merge Same Name Columns(1),
+	Drop multiples(0, 0), Include Nonmatches(0, 0), invisible);
+t = j << Subset(Rows(j << Get Rows Where(:AESTDY >= 1)), Selected columns only(0), invisible);
+
+filters = {{"serious", ":AESER == \!"Y\!""}, {"fatal", ":AEOUT == \!"FATAL\!""}};
+For(i = 1, i <= N Items(filters), i++,
+	Try(
+		nm = filters[i][1];
+		rows = Eval(Parse("t << Get Rows Where(" || filters[i][2] || ")"));
+		sub = t << Subset(Rows(rows), Selected columns only(0), invisible);
+
+		s1 = sub << Summary(Group(:TRT01P, :AEBODSYS, :AEDECOD, :USUBJID), Link to original data table(0), invisible);
+		Column(s1, 5) << Set Name("EVENTS");
+		s2 = s1 << Summary(Group(:TRT01P, :AEBODSYS, :AEDECOD), Sum(:EVENTS), Link to original data table(0), invisible);
+		s2 << Save(out || nm || "_by_pt.csv"); Close(s2, nosave); Close(s1, nosave);
+
+		f1 = sub << Summary(Group(:TRT01P, :USUBJID), Min(:AESTDY), Link to original data table(0), invisible);
+		Column(f1, 3) << Set Name("EVENTS");
+		Column(f1, 4) << Set Name("FIRSTDY");
+		f1 << Save(out || nm || "_subjects.csv");
+		f2 = f1 << Summary(Group(:TRT01P), Sum(:EVENTS), Mean(:FIRSTDY), Median(:FIRSTDY), Min(:FIRSTDY), Max(:FIRSTDY),
+			Link to original data table(0), invisible);
+		f2 << Save(out || nm || "_onset.csv"); Close(f2, nosave); Close(f1, nosave); Close(sub, nosave);
+		msg ||= nm || " ok\!n";
+	, msg ||= nm || " FAIL " || Char(exception_msg) || "\!n");
+);
+Save Text File(out || "_log.txt", msg);

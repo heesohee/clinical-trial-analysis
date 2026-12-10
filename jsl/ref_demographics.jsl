@@ -1,0 +1,43 @@
+//!
+// 인구통계 분포의 JMP 기준값을 tests/reference/demographics/ 에 CSV로 저장한다.
+Names Default To Here(1);
+proj = Get Default Directory() || "../";  // 이 스크립트가 있는 jsl 폴더의 상위 = 프로젝트 폴더
+src = proj || "tests/data/adsl.csv";
+out = proj || "tests/reference/demographics/";
+log = "";
+dt = Open(src, invisible);
+
+// 1) 연속형: 군별 요약 통계
+Try(
+	s = dt << Summary(Group(:TRT01P), N(:AGE), Mean(:AGE), Std Dev(:AGE), Std Err(:AGE), Min(:AGE), Max(:AGE), Median(:AGE),
+		Quantiles(25, :AGE), Quantiles(75, :AGE), Freq("None"), Weight("None"), Link to original data table(0), invisible);
+	s << Save(out || "age_summary.csv"); Close(s, nosave);
+	log ||= "summary ok\n";
+, log ||= "summary FAIL " || Char(exception_msg) || "\n");
+
+// 2) 연속형: 일원분산분석
+Try(
+	ow = dt << Oneway(Y(:AGE), X(:TRT01P), Means(1), invisible);
+	t = Report(ow)["Analysis of Variance"][Table Box(1)] << Make Into Data Table(invisible);
+	t << Save(out || "age_anova.csv"); Close(t, nosave);
+	ow << Close Window;
+	log ||= "anova ok\n";
+, log ||= "anova FAIL " || Char(exception_msg) || "\n");
+
+// 3) 범주형: 분할표와 카이제곱 검정
+For Each({v}, {"SEX", "RACE", "AGEGR1"},
+	Try(
+		ct = dt << Contingency(Y(Column(dt, v)), X(:TRT01P), invisible);
+		r = Report(ct);
+		t1 = r["Tests"][Table Box(1)] << Make Into Data Table(invisible);
+		t1 << Save(out || v || "_tests_summary.csv"); Close(t1, nosave);
+		t2 = r["Tests"][Table Box(2)] << Make Into Data Table(invisible);
+		t2 << Save(out || v || "_tests.csv"); Close(t2, nosave);
+		ct << Close Window;
+		c = dt << Summary(Group(:TRT01P, Column(dt, v)), Freq("None"), Weight("None"), Link to original data table(0), invisible);
+		c << Save(out || v || "_counts.csv"); Close(c, nosave);
+		log ||= v || " ok\n";
+	, log ||= v || " FAIL " || Char(exception_msg) || "\n");
+);
+Close(dt, nosave);
+Save Text File(out || "_log.txt", log);

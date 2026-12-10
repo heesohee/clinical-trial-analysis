@@ -1,0 +1,63 @@
+//!
+// TEAE 요약의 JMP 기준값을 tests/reference/teae/ 에 CSV로 저장한다.
+// TEAE 정의: 안전성 분석 집단(SAFFL = "Y")에서 AESTDY >= 1 인 이상반응.
+Names Default To Here(1);
+proj = Get Default Directory() || "../";  // 이 스크립트가 있는 jsl 폴더의 상위 = 프로젝트 폴더
+src = proj || "tests/data/";
+out = proj || "tests/reference/teae/";
+log = "";
+adsl = Open(src || "adsl.csv", invisible);
+adae = Open(src || "adae.csv", invisible);
+
+Try(
+	// 분모: 안전성 분석 집단의 군별 대상자 수
+	pop = adsl << Subset(Rows(adsl << Get Rows Where(:SAFFL == "Y")), Selected columns only(0), invisible);
+	d = pop << Summary(Group(:TRT01P), Link to original data table(0), invisible);
+	d << Save(out || "denominators.csv"); Close(d, nosave);
+
+	// ADAE에 투여군을 붙이고 TEAE만 남긴다
+	j = adae << Join(With(pop), By Matching Columns(:USUBJID = :USUBJID), Merge Same Name Columns(1),
+		Drop multiples(0, 0), Include Nonmatches(0, 0), invisible);
+	t = j << Subset(Rows(j << Get Rows Where(:AESTDY >= 1)), Selected columns only(0), invisible);
+	log ||= "prep ok rows=" || Char(N Rows(t)) || "\n";
+, log ||= "prep FAIL " || Char(exception_msg) || "\n");
+
+// 개요: 조건별로 대상자 수와 건수
+filters = {
+	{"any", "1 == 1"},
+	{"serious", ":AESER == \!"Y\!""},
+	{"severe", ":AESEV == \!"SEVERE\!""},
+	{"related", ":AEREL == \!"RELATED\!" | :AEREL == \!"POSSIBLY RELATED\!""},
+	{"withdrawn", ":AEACN == \!"DRUG WITHDRAWN\!""},
+	{"fatal", ":AEOUT == \!"FATAL\!""}
+};
+For(i = 1, i <= N Items(filters), i++,
+	Try(
+		nm = filters[i][1];
+		rows = Eval(Parse("t << Get Rows Where(" || filters[i][2] || ")"));
+		sub = t << Subset(Rows(rows), Selected columns only(0), invisible);
+		s1 = sub << Summary(Group(:TRT01P, :USUBJID), Link to original data table(0), invisible);
+		Column(s1, 3) << Set Name("EVENTS");
+		s2 = s1 << Summary(Group(:TRT01P), Sum(:EVENTS), Link to original data table(0), invisible);
+		s2 << Save(out || "overview_" || nm || ".csv");
+		Close(s2, nosave); Close(s1, nosave); Close(sub, nosave);
+		log ||= nm || " ok\n";
+	, log ||= nm || " FAIL " || Char(exception_msg) || "\n");
+);
+
+// 기관계 분류(SOC)별, SOC × 대표용어(PT)별
+Try(
+	s1 = t << Summary(Group(:TRT01P, :AEBODSYS, :USUBJID), Link to original data table(0), invisible);
+	Column(s1, 4) << Set Name("EVENTS");
+	s2 = s1 << Summary(Group(:TRT01P, :AEBODSYS), Sum(:EVENTS), Link to original data table(0), invisible);
+	s2 << Save(out || "by_soc.csv"); Close(s2, nosave); Close(s1, nosave);
+
+	s1 = t << Summary(Group(:TRT01P, :AEBODSYS, :AEDECOD, :USUBJID), Link to original data table(0), invisible);
+	Column(s1, 5) << Set Name("EVENTS");
+	s2 = s1 << Summary(Group(:TRT01P, :AEBODSYS, :AEDECOD), Sum(:EVENTS), Link to original data table(0), invisible);
+	s2 << Save(out || "by_soc_pt.csv"); Close(s2, nosave); Close(s1, nosave);
+	log ||= "soc/pt ok\n";
+, log ||= "soc/pt FAIL " || Char(exception_msg) || "\n");
+
+Close(t, nosave); Close(j, nosave); Close(pop, nosave); Close(adae, nosave); Close(adsl, nosave);
+Save Text File(out || "_log.txt", log);

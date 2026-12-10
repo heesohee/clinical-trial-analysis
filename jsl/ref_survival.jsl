@@ -1,0 +1,42 @@
+//!
+// 생존분석의 JMP 기준값을 tests/reference/survival/ 에 저장한다.
+// Survival 플랫폼(Kaplan-Meier, 군 간 검정)과 Fit Model의 Proportional Hazard(Cox 모형)를 쓴다.
+// 리포트의 표를 순서대로 전체 자릿수 행렬로 적는다 (#번호 다음 줄이 그 표의 숫자 열).
+// 입력: tests/data/adtte.csv (가상 자료). AVAL = 시간, CNSR = 1 이면 중도절단, TRTP = 투여군.
+Names Default To Here(1);
+proj = Get Default Directory() || "../";  // 이 스크립트가 있는 jsl 폴더의 상위 = 프로젝트 폴더
+out = proj || "tests/reference/survival/";
+msg = "";
+dt = Open(proj || "tests/data/adtte.csv", invisible);
+
+dump = Function({rep, file}, {i, txt, m},
+	txt = "";
+	For(i = 1, i <= 15, i++,
+		Try(
+			m = rep[Table Box(i)] << Get As Matrix;
+			txt ||= "#" || Char(i) || "\!n" || Char(m) || "\!n";
+		)
+	);
+	Save Text File(out || file, txt);
+);
+
+Try(
+	sv = dt << Survival(Y(:AVAL), Censor(:CNSR), Censor Code(1),
+		Grouping(:TRTP), invisible);
+	dump(Report(sv), "survival_tables.txt");
+	msg ||= "survival ok\!n";
+	Try(
+		sv << Save Estimates;
+		est = Current Data Table();
+		est << Save(out || "km_estimates.csv");
+		msg ||= "estimates ok " || (est << Get Name) || "\!n";
+	, msg ||= "estimates FAIL " || Char(exception_msg) || "\!n");
+, msg ||= "survival FAIL " || Char(exception_msg) || "\!n");
+
+Try(
+	ph = dt << Fit Model(Y(:AVAL), Effects(:TRTP),
+		Personality("Proportional Hazard"), Censor(:CNSR), Censor Code(1), Run, invisible);
+	dump(Report(ph), "ph_tables.txt");
+	msg ||= "ph ok\!n";
+, msg ||= "ph FAIL " || Char(exception_msg) || "\!n");
+Save Text File(out || "_log.txt", msg);

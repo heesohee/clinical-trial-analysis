@@ -1,0 +1,2 @@
+cmax/auc ok
+lambda ok n=120

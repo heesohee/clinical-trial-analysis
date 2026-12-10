@@ -1,0 +1,51 @@
+//!
+// 간독성 스크리닝(Hy's Law)의 JMP 기준값을 tests/reference/hys_law/ 에 CSV로 저장한다.
+// Join, Subset, Summary, Split만 쓴다.
+//
+// 규칙
+// - 분석 집단: ADSL의 SAFFL = "Y"
+// - 대상 기록: LB의 ALT, AST, BILI, ALP 중 시험일(LBDY)이 1 이상인 기록
+// - 정상 상한 배수: LBSTRESN / LBSTNRHI
+// - 최고값: 대상자 × 검사별 배수의 최댓값. AT = ALT와 AST 최고값 중 큰 값
+// - 사분면: AT >= 3 & BILI >= 2 → "Hy's Law", AT >= 3 → "Temple's Corollary",
+//           BILI >= 2 → "Hyperbilirubinemia", 그 외 "Normal". AT와 BILI가 모두 있는 대상자만.
+// - Hy's Law 후보(HYSLAW = 1): 사분면이 Hy's Law 이고 ALP 최고값이 2 미만이거나 없음
+Names Default To Here(1);
+proj = Get Default Directory() || "../";  // 이 스크립트가 있는 jsl 폴더의 상위 = 프로젝트 폴더
+sdtm = proj || "tests/data/";
+adam = proj || "tests/data/";
+out = proj || "tests/reference/hys_law/";
+msg = "";
+Try(
+	adsl = Open(adam || "adsl.csv", invisible);
+	pop = adsl << Subset(Rows(adsl << Get Rows Where(:SAFFL == "Y")), Selected columns only(0), invisible);
+	lb = Open(sdtm || "lb.csv", invisible);
+	t = lb << Subset(Rows(lb << Get Rows Where(
+		(:LBTESTCD == "ALT" | :LBTESTCD == "AST" | :LBTESTCD == "BILI" | :LBTESTCD == "ALP") & :LBDY >= 1
+	)), Selected columns only(0), invisible);
+	t << New Column("XULN", Numeric, Continuous, Formula(:LBSTRESN / :LBSTNRHI));
+	t << Run Formulas;
+	s = t << Summary(Group(:USUBJID, :LBTESTCD), Max(:XULN), Link to original data table(0), invisible);
+	Column(s, 4) << Set Name("PEAK");
+	s << Delete Columns(Column(s, 3));
+	w = s << Split(Split By(:LBTESTCD), Split(:PEAK), Group(:USUBJID), invisible);
+	msg ||= "split cols=" || Char(N Cols(w)) || "\!n";
+	j = w << Join(With(pop), By Matching Columns(:USUBJID = :USUBJID), Merge Same Name Columns(1),
+		Drop multiples(0, 0), Include Nonmatches(0, 0), invisible);
+	j << New Column("AT", Numeric, Continuous, Formula(Max(:ALT, :AST)));
+	j << Run Formulas;
+	k = j << Subset(Rows(j << Get Rows Where(!Is Missing(:AT) & !Is Missing(:BILI))), Selected columns only(0), invisible);
+	k << New Column("QUADRANT", Character, Nominal, Formula(
+		If(:AT >= 3 & :BILI >= 2, "Hy's Law", :AT >= 3, "Temple's Corollary", :BILI >= 2, "Hyperbilirubinemia", "Normal")
+	));
+	k << New Column("HYSLAW", Numeric, Continuous, Formula(
+		If(:AT >= 3 & :BILI >= 2 & (Is Missing(:ALP) | :ALP < 2), 1, 0)
+	));
+	k << Run Formulas;
+	subj = k << Subset(All Rows, Columns(:USUBJID, :TRT01P, :ALT, :AST, :BILI, :ALP, :AT, :QUADRANT, :HYSLAW), invisible);
+	subj << Save(out || "subjects.csv");
+	c = k << Summary(Group(:TRT01P, :QUADRANT), Sum(:HYSLAW), Link to original data table(0), invisible);
+	c << Save(out || "quadrants.csv");
+	msg ||= "ok rows=" || Char(N Rows(k)) || "\!n";
+, msg ||= "FAIL " || Char(exception_msg) || "\!n");
+Save Text File(out || "_log.txt", msg);

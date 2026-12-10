@@ -1,0 +1,586 @@
+USUBJID,TRTP,PARAMCD,PARAM,AVAL,CNSR
+EX-001,Drug A,PFS,Progression-Free Survival (days),161,1
+EX-002,Placebo,PFS,Progression-Free Survival (days),46,0
+EX-003,Drug A,PFS,Progression-Free Survival (days),168,0
+EX-004,Placebo,PFS,Progression-Free Survival (days),123,1
+EX-005,Drug A,PFS,Progression-Free Survival (days),184,0
+EX-006,Placebo,PFS,Progression-Free Survival (days),16,0
+EX-007,Drug A,PFS,Progression-Free Survival (days),146,0
+EX-008,Placebo,PFS,Progression-Free Survival (days),1,0
+EX-009,Drug A,PFS,Progression-Free Survival (days),230,0
+EX-010,Placebo,PFS,Progression-Free Survival (days),24,0
+EX-011,Drug A,PFS,Progression-Free Survival (days),220,1
+EX-012,Placebo,PFS,Progression-Free Survival (days),221,0
+EX-013,Drug A,PFS,Progression-Free Survival (days),124,0
+EX-014,Placebo,PFS,Progression-Free Survival (days),243,0
+EX-015,Drug A,PFS,Progression-Free Survival (days),153,0
+EX-016,Placebo,PFS,Progression-Free Survival (days),127,1
+EX-017,Drug A,PFS,Progression-Free Survival (days),17,0
+EX-018,Placebo,PFS,Progression-Free Survival (days),19,0
+EX-019,Drug A,PFS,Progression-Free Survival (days),315,0
+EX-020,Placebo,PFS,Progression-Free Survival (days),59,0
+EX-021,Drug A,PFS,Progression-Free Survival (days),91,0
+EX-022,Placebo,PFS,Progression-Free Survival (days),3,0
+EX-023,Drug A,PFS,Progression-Free Survival (days),130,1
+EX-024,Placebo,PFS,Progression-Free Survival (days),58,0
+EX-025,Drug A,PFS,Progression-Free Survival (days),284,1
+EX-026,Placebo,PFS,Progression-Free Survival (days),93,0
+EX-027,Drug A,PFS,Progression-Free Survival (days),161,0
+EX-028,Placebo,PFS,Progression-Free Survival (days),125,1
+EX-029,Drug A,PFS,Progression-Free Survival (days),126,0
+EX-030,Placebo,PFS,Progression-Free Survival (days),79,0
+EX-031,Drug A,PFS,Progression-Free Survival (days),210,0
+EX-032,Placebo,PFS,Progression-Free Survival (days),51,0
+EX-033,Drug A,PFS,Progression-Free Survival (days),270,1
+EX-034,Placebo,PFS,Progression-Free Survival (days),72,0
+EX-035,Drug A,PFS,Progression-Free Survival (days),227,0
+EX-036,Placebo,PFS,Progression-Free Survival (days),21,0
+EX-037,Drug A,PFS,Progression-Free Survival (days),160,1
+EX-038,Placebo,PFS,Progression-Free Survival (days),138,1
+EX-039,Drug A,PFS,Progression-Free Survival (days),189,1
+EX-040,Placebo,PFS,Progression-Free Survival (days),13,0
+EX-041,Drug A,PFS,Progression-Free Survival (days),240,0
+EX-042,Placebo,PFS,Progression-Free Survival (days),150,0
+EX-043,Drug A,PFS,Progression-Free Survival (days),14,0
+EX-044,Placebo,PFS,Progression-Free Survival (days),323,1
+EX-045,Drug A,PFS,Progression-Free Survival (days),63,0
+EX-046,Placebo,PFS,Progression-Free Survival (days),21,0
+EX-047,Drug A,PFS,Progression-Free Survival (days),180,0
+EX-048,Placebo,PFS,Progression-Free Survival (days),122,1
+EX-049,Drug A,PFS,Progression-Free Survival (days),100,0
+EX-050,Placebo,PFS,Progression-Free Survival (days),213,1
+EX-051,Drug A,PFS,Progression-Free Survival (days),134,1
+EX-052,Placebo,PFS,Progression-Free Survival (days),75,0
+EX-053,Drug A,PFS,Progression-Free Survival (days),184,1
+EX-054,Placebo,PFS,Progression-Free Survival (days),135,0
+EX-055,Drug A,PFS,Progression-Free Survival (days),275,1
+EX-056,Placebo,PFS,Progression-Free Survival (days),76,0
+EX-057,Drug A,PFS,Progression-Free Survival (days),144,1
+EX-058,Placebo,PFS,Progression-Free Survival (days),125,1
+EX-059,Drug A,PFS,Progression-Free Survival (days),55,0
+EX-060,Placebo,PFS,Progression-Free Survival (days),95,0
+EX-061,Drug A,PFS,Progression-Free Survival (days),160,1
+EX-062,Placebo,PFS,Progression-Free Survival (days),10,0
+EX-063,Drug A,PFS,Progression-Free Survival (days),234,0
+EX-064,Placebo,PFS,Progression-Free Survival (days),339,1
+EX-065,Drug A,PFS,Progression-Free Survival (days),147,1
+EX-066,Placebo,PFS,Progression-Free Survival (days),143,0
+EX-067,Drug A,PFS,Progression-Free Survival (days),134,0
+EX-068,Placebo,PFS,Progression-Free Survival (days),240,0
+EX-069,Drug A,PFS,Progression-Free Survival (days),113,0
+EX-070,Placebo,PFS,Progression-Free Survival (days),46,0
+EX-071,Drug A,PFS,Progression-Free Survival (days),169,1
+EX-072,Placebo,PFS,Progression-Free Survival (days),133,1
+EX-073,Drug A,PFS,Progression-Free Survival (days),125,0
+EX-074,Placebo,PFS,Progression-Free Survival (days),57,0
+EX-075,Drug A,PFS,Progression-Free Survival (days),155,1
+EX-076,Placebo,PFS,Progression-Free Survival (days),170,0
+EX-077,Drug A,PFS,Progression-Free Survival (days),286,1
+EX-078,Placebo,PFS,Progression-Free Survival (days),263,1
+EX-079,Drug A,PFS,Progression-Free Survival (days),270,0
+EX-080,Placebo,PFS,Progression-Free Survival (days),24,0
+EX-081,Drug A,PFS,Progression-Free Survival (days),292,1
+EX-082,Placebo,PFS,Progression-Free Survival (days),233,0
+EX-083,Drug A,PFS,Progression-Free Survival (days),17,0
+EX-084,Placebo,PFS,Progression-Free Survival (days),10,0
+EX-085,Drug A,PFS,Progression-Free Survival (days),142,1
+EX-086,Placebo,PFS,Progression-Free Survival (days),134,0
+EX-087,Drug A,PFS,Progression-Free Survival (days),221,1
+EX-088,Placebo,PFS,Progression-Free Survival (days),296,1
+EX-089,Drug A,PFS,Progression-Free Survival (days),145,1
+EX-090,Placebo,PFS,Progression-Free Survival (days),134,0
+EX-091,Drug A,PFS,Progression-Free Survival (days),219,1
+EX-092,Placebo,PFS,Progression-Free Survival (days),206,1
+EX-093,Drug A,PFS,Progression-Free Survival (days),237,1
+EX-094,Placebo,PFS,Progression-Free Survival (days),245,0
+EX-095,Drug A,PFS,Progression-Free Survival (days),153,1
+EX-096,Placebo,PFS,Progression-Free Survival (days),3,0
+EX-097,Drug A,PFS,Progression-Free Survival (days),30,0
+EX-098,Placebo,PFS,Progression-Free Survival (days),82,0
+EX-099,Drug A,PFS,Progression-Free Survival (days),165,1
+EX-100,Placebo,PFS,Progression-Free Survival (days),100,0
+EX-101,Drug A,PFS,Progression-Free Survival (days),22,0
+EX-102,Placebo,PFS,Progression-Free Survival (days),139,0
+EX-103,Drug A,PFS,Progression-Free Survival (days),175,0
+EX-104,Placebo,PFS,Progression-Free Survival (days),151,0
+EX-105,Drug A,PFS,Progression-Free Survival (days),346,1
+EX-106,Placebo,PFS,Progression-Free Survival (days),64,0
+EX-107,Drug A,PFS,Progression-Free Survival (days),149,0
+EX-108,Placebo,PFS,Progression-Free Survival (days),274,0
+EX-109,Drug A,PFS,Progression-Free Survival (days),190,1
+EX-110,Placebo,PFS,Progression-Free Survival (days),101,0
+EX-111,Drug A,PFS,Progression-Free Survival (days),145,0
+EX-112,Placebo,PFS,Progression-Free Survival (days),96,0
+EX-113,Drug A,PFS,Progression-Free Survival (days),300,1
+EX-114,Placebo,PFS,Progression-Free Survival (days),102,0
+EX-115,Drug A,PFS,Progression-Free Survival (days),22,0
+EX-116,Placebo,PFS,Progression-Free Survival (days),41,0
+EX-117,Drug A,PFS,Progression-Free Survival (days),204,1
+EX-118,Placebo,PFS,Progression-Free Survival (days),124,1
+EX-119,Drug A,PFS,Progression-Free Survival (days),131,0
+EX-120,Placebo,PFS,Progression-Free Survival (days),204,0
+EX-121,Drug A,PFS,Progression-Free Survival (days),130,1
+EX-122,Placebo,PFS,Progression-Free Survival (days),145,0
+EX-123,Drug A,PFS,Progression-Free Survival (days),269,1
+EX-124,Placebo,PFS,Progression-Free Survival (days),151,0
+EX-125,Drug A,PFS,Progression-Free Survival (days),9,0
+EX-126,Placebo,PFS,Progression-Free Survival (days),183,1
+EX-127,Drug A,PFS,Progression-Free Survival (days),216,1
+EX-128,Placebo,PFS,Progression-Free Survival (days),125,0
+EX-129,Drug A,PFS,Progression-Free Survival (days),124,1
+EX-130,Placebo,PFS,Progression-Free Survival (days),185,1
+EX-131,Drug A,PFS,Progression-Free Survival (days),188,0
+EX-132,Placebo,PFS,Progression-Free Survival (days),152,0
+EX-133,Drug A,PFS,Progression-Free Survival (days),247,1
+EX-134,Placebo,PFS,Progression-Free Survival (days),151,0
+EX-135,Drug A,PFS,Progression-Free Survival (days),125,0
+EX-136,Placebo,PFS,Progression-Free Survival (days),242,1
+EX-137,Drug A,PFS,Progression-Free Survival (days),178,0
+EX-138,Placebo,PFS,Progression-Free Survival (days),32,0
+EX-139,Drug A,PFS,Progression-Free Survival (days),78,0
+EX-140,Placebo,PFS,Progression-Free Survival (days),59,0
+EX-141,Drug A,PFS,Progression-Free Survival (days),86,0
+EX-142,Placebo,PFS,Progression-Free Survival (days),75,0
+EX-143,Drug A,PFS,Progression-Free Survival (days),3,0
+EX-144,Placebo,PFS,Progression-Free Survival (days),52,0
+EX-145,Drug A,PFS,Progression-Free Survival (days),188,1
+EX-146,Placebo,PFS,Progression-Free Survival (days),87,0
+EX-147,Drug A,PFS,Progression-Free Survival (days),361,1
+EX-148,Placebo,PFS,Progression-Free Survival (days),37,0
+EX-149,Drug A,PFS,Progression-Free Survival (days),19,0
+EX-150,Placebo,PFS,Progression-Free Survival (days),47,0
+EX-151,Drug A,PFS,Progression-Free Survival (days),37,0
+EX-152,Placebo,PFS,Progression-Free Survival (days),215,1
+EX-153,Drug A,PFS,Progression-Free Survival (days),309,1
+EX-154,Placebo,PFS,Progression-Free Survival (days),60,0
+EX-155,Drug A,PFS,Progression-Free Survival (days),256,1
+EX-156,Placebo,PFS,Progression-Free Survival (days),70,0
+EX-157,Drug A,PFS,Progression-Free Survival (days),141,1
+EX-158,Placebo,PFS,Progression-Free Survival (days),3,0
+EX-159,Drug A,PFS,Progression-Free Survival (days),169,0
+EX-160,Placebo,PFS,Progression-Free Survival (days),151,0
+EX-161,Drug A,PFS,Progression-Free Survival (days),207,1
+EX-162,Placebo,PFS,Progression-Free Survival (days),113,0
+EX-163,Drug A,PFS,Progression-Free Survival (days),250,0
+EX-164,Placebo,PFS,Progression-Free Survival (days),9,0
+EX-165,Drug A,PFS,Progression-Free Survival (days),275,1
+EX-166,Placebo,PFS,Progression-Free Survival (days),221,1
+EX-167,Drug A,PFS,Progression-Free Survival (days),326,1
+EX-168,Placebo,PFS,Progression-Free Survival (days),71,0
+EX-169,Drug A,PFS,Progression-Free Survival (days),193,0
+EX-170,Placebo,PFS,Progression-Free Survival (days),132,0
+EX-171,Drug A,PFS,Progression-Free Survival (days),265,0
+EX-172,Placebo,PFS,Progression-Free Survival (days),203,0
+EX-173,Drug A,PFS,Progression-Free Survival (days),216,0
+EX-174,Placebo,PFS,Progression-Free Survival (days),196,1
+EX-175,Drug A,PFS,Progression-Free Survival (days),276,0
+EX-176,Placebo,PFS,Progression-Free Survival (days),148,0
+EX-177,Drug A,PFS,Progression-Free Survival (days),17,0
+EX-178,Placebo,PFS,Progression-Free Survival (days),7,0
+EX-179,Drug A,PFS,Progression-Free Survival (days),74,0
+EX-180,Placebo,PFS,Progression-Free Survival (days),17,0
+EX-181,Drug A,PFS,Progression-Free Survival (days),133,0
+EX-182,Placebo,PFS,Progression-Free Survival (days),179,1
+EX-183,Drug A,PFS,Progression-Free Survival (days),8,0
+EX-184,Placebo,PFS,Progression-Free Survival (days),11,0
+EX-185,Drug A,PFS,Progression-Free Survival (days),38,0
+EX-186,Placebo,PFS,Progression-Free Survival (days),271,1
+EX-187,Drug A,PFS,Progression-Free Survival (days),9,0
+EX-188,Placebo,PFS,Progression-Free Survival (days),20,0
+EX-189,Drug A,PFS,Progression-Free Survival (days),220,0
+EX-190,Placebo,PFS,Progression-Free Survival (days),3,0
+EX-191,Drug A,PFS,Progression-Free Survival (days),243,1
+EX-192,Placebo,PFS,Progression-Free Survival (days),111,0
+EX-193,Drug A,PFS,Progression-Free Survival (days),291,1
+EX-194,Placebo,PFS,Progression-Free Survival (days),19,0
+EX-195,Drug A,PFS,Progression-Free Survival (days),139,0
+EX-196,Placebo,PFS,Progression-Free Survival (days),152,1
+EX-197,Drug A,PFS,Progression-Free Survival (days),142,1
+EX-198,Placebo,PFS,Progression-Free Survival (days),86,0
+EX-199,Drug A,PFS,Progression-Free Survival (days),129,1
+EX-200,Placebo,PFS,Progression-Free Survival (days),129,1
+EX-201,Drug A,PFS,Progression-Free Survival (days),226,1
+EX-202,Placebo,PFS,Progression-Free Survival (days),140,1
+EX-203,Drug A,PFS,Progression-Free Survival (days),86,0
+EX-204,Placebo,PFS,Progression-Free Survival (days),134,0
+EX-205,Drug A,PFS,Progression-Free Survival (days),263,1
+EX-206,Placebo,PFS,Progression-Free Survival (days),17,0
+EX-207,Drug A,PFS,Progression-Free Survival (days),7,0
+EX-208,Placebo,PFS,Progression-Free Survival (days),224,1
+EX-209,Drug A,PFS,Progression-Free Survival (days),167,1
+EX-210,Placebo,PFS,Progression-Free Survival (days),86,0
+EX-211,Drug A,PFS,Progression-Free Survival (days),224,0
+EX-212,Placebo,PFS,Progression-Free Survival (days),136,1
+EX-213,Drug A,PFS,Progression-Free Survival (days),146,1
+EX-214,Placebo,PFS,Progression-Free Survival (days),44,0
+EX-215,Drug A,PFS,Progression-Free Survival (days),96,0
+EX-216,Placebo,PFS,Progression-Free Survival (days),33,0
+EX-217,Drug A,PFS,Progression-Free Survival (days),272,1
+EX-218,Placebo,PFS,Progression-Free Survival (days),180,1
+EX-219,Drug A,PFS,Progression-Free Survival (days),174,0
+EX-220,Placebo,PFS,Progression-Free Survival (days),322,1
+EX-221,Drug A,PFS,Progression-Free Survival (days),11,0
+EX-222,Placebo,PFS,Progression-Free Survival (days),169,0
+EX-223,Drug A,PFS,Progression-Free Survival (days),35,0
+EX-224,Placebo,PFS,Progression-Free Survival (days),140,0
+EX-225,Drug A,PFS,Progression-Free Survival (days),123,1
+EX-226,Placebo,PFS,Progression-Free Survival (days),79,0
+EX-227,Drug A,PFS,Progression-Free Survival (days),141,0
+EX-228,Placebo,PFS,Progression-Free Survival (days),136,0
+EX-229,Drug A,PFS,Progression-Free Survival (days),125,1
+EX-230,Placebo,PFS,Progression-Free Survival (days),15,0
+EX-231,Drug A,PFS,Progression-Free Survival (days),204,1
+EX-232,Placebo,PFS,Progression-Free Survival (days),8,0
+EX-233,Drug A,PFS,Progression-Free Survival (days),24,0
+EX-234,Placebo,PFS,Progression-Free Survival (days),164,0
+EX-235,Drug A,PFS,Progression-Free Survival (days),360,1
+EX-236,Placebo,PFS,Progression-Free Survival (days),205,0
+EX-237,Drug A,PFS,Progression-Free Survival (days),209,1
+EX-238,Placebo,PFS,Progression-Free Survival (days),35,0
+EX-239,Drug A,PFS,Progression-Free Survival (days),68,0
+EX-240,Placebo,PFS,Progression-Free Survival (days),364,1
+EX-241,Drug A,PFS,Progression-Free Survival (days),273,1
+EX-242,Placebo,PFS,Progression-Free Survival (days),58,0
+EX-243,Drug A,PFS,Progression-Free Survival (days),133,0
+EX-244,Placebo,PFS,Progression-Free Survival (days),218,1
+EX-245,Drug A,PFS,Progression-Free Survival (days),55,0
+EX-246,Placebo,PFS,Progression-Free Survival (days),133,0
+EX-247,Drug A,PFS,Progression-Free Survival (days),97,0
+EX-248,Placebo,PFS,Progression-Free Survival (days),170,1
+EX-249,Drug A,PFS,Progression-Free Survival (days),16,0
+EX-250,Placebo,PFS,Progression-Free Survival (days),112,0
+EX-251,Drug A,PFS,Progression-Free Survival (days),152,1
+EX-252,Placebo,PFS,Progression-Free Survival (days),120,0
+EX-253,Drug A,PFS,Progression-Free Survival (days),141,1
+EX-254,Placebo,PFS,Progression-Free Survival (days),131,0
+EX-255,Drug A,PFS,Progression-Free Survival (days),219,1
+EX-256,Placebo,PFS,Progression-Free Survival (days),189,1
+EX-257,Drug A,PFS,Progression-Free Survival (days),72,0
+EX-258,Placebo,PFS,Progression-Free Survival (days),53,0
+EX-259,Drug A,PFS,Progression-Free Survival (days),127,0
+EX-260,Placebo,PFS,Progression-Free Survival (days),65,0
+EX-261,Drug A,PFS,Progression-Free Survival (days),192,1
+EX-262,Placebo,PFS,Progression-Free Survival (days),32,0
+EX-263,Drug A,PFS,Progression-Free Survival (days),95,0
+EX-264,Placebo,PFS,Progression-Free Survival (days),301,1
+EX-265,Drug A,PFS,Progression-Free Survival (days),106,0
+EX-266,Placebo,PFS,Progression-Free Survival (days),327,1
+EX-267,Drug A,PFS,Progression-Free Survival (days),32,0
+EX-268,Placebo,PFS,Progression-Free Survival (days),71,0
+EX-269,Drug A,PFS,Progression-Free Survival (days),325,1
+EX-270,Placebo,PFS,Progression-Free Survival (days),83,0
+EX-271,Drug A,PFS,Progression-Free Survival (days),134,0
+EX-272,Placebo,PFS,Progression-Free Survival (days),12,0
+EX-273,Drug A,PFS,Progression-Free Survival (days),133,0
+EX-274,Placebo,PFS,Progression-Free Survival (days),199,1
+EX-275,Drug A,PFS,Progression-Free Survival (days),249,0
+EX-276,Placebo,PFS,Progression-Free Survival (days),34,0
+EX-277,Drug A,PFS,Progression-Free Survival (days),31,0
+EX-278,Placebo,PFS,Progression-Free Survival (days),129,0
+EX-279,Drug A,PFS,Progression-Free Survival (days),293,1
+EX-280,Placebo,PFS,Progression-Free Survival (days),231,0
+EX-281,Drug A,PFS,Progression-Free Survival (days),193,1
+EX-282,Placebo,PFS,Progression-Free Survival (days),21,0
+EX-283,Drug A,PFS,Progression-Free Survival (days),118,0
+EX-284,Placebo,PFS,Progression-Free Survival (days),30,0
+EX-285,Drug A,PFS,Progression-Free Survival (days),70,0
+EX-286,Placebo,PFS,Progression-Free Survival (days),87,0
+EX-287,Drug A,PFS,Progression-Free Survival (days),157,0
+EX-288,Placebo,PFS,Progression-Free Survival (days),86,0
+EX-289,Drug A,PFS,Progression-Free Survival (days),99,0
+EX-290,Placebo,PFS,Progression-Free Survival (days),49,0
+EX-291,Drug A,PFS,Progression-Free Survival (days),105,0
+EX-292,Placebo,PFS,Progression-Free Survival (days),17,0
+EX-293,Drug A,PFS,Progression-Free Survival (days),123,1
+EX-294,Placebo,PFS,Progression-Free Survival (days),153,0
+EX-295,Drug A,PFS,Progression-Free Survival (days),38,0
+EX-296,Placebo,PFS,Progression-Free Survival (days),170,1
+EX-297,Drug A,PFS,Progression-Free Survival (days),332,1
+EX-298,Placebo,PFS,Progression-Free Survival (days),323,1
+EX-299,Drug A,PFS,Progression-Free Survival (days),102,0
+EX-300,Placebo,PFS,Progression-Free Survival (days),35,0
+EX-301,Drug A,PFS,Progression-Free Survival (days),313,1
+EX-302,Placebo,PFS,Progression-Free Survival (days),178,1
+EX-303,Drug A,PFS,Progression-Free Survival (days),9,0
+EX-304,Placebo,PFS,Progression-Free Survival (days),223,1
+EX-305,Drug A,PFS,Progression-Free Survival (days),157,1
+EX-306,Placebo,PFS,Progression-Free Survival (days),142,0
+EX-307,Drug A,PFS,Progression-Free Survival (days),178,0
+EX-308,Placebo,PFS,Progression-Free Survival (days),137,1
+EX-309,Drug A,PFS,Progression-Free Survival (days),272,1
+EX-310,Placebo,PFS,Progression-Free Survival (days),170,0
+EX-311,Drug A,PFS,Progression-Free Survival (days),252,1
+EX-312,Placebo,PFS,Progression-Free Survival (days),22,0
+EX-313,Drug A,PFS,Progression-Free Survival (days),275,1
+EX-314,Placebo,PFS,Progression-Free Survival (days),34,0
+EX-315,Drug A,PFS,Progression-Free Survival (days),163,0
+EX-316,Placebo,PFS,Progression-Free Survival (days),14,0
+EX-317,Drug A,PFS,Progression-Free Survival (days),247,1
+EX-318,Placebo,PFS,Progression-Free Survival (days),333,1
+EX-319,Drug A,PFS,Progression-Free Survival (days),20,0
+EX-320,Placebo,PFS,Progression-Free Survival (days),82,0
+EX-321,Drug A,PFS,Progression-Free Survival (days),17,0
+EX-322,Placebo,PFS,Progression-Free Survival (days),138,0
+EX-323,Drug A,PFS,Progression-Free Survival (days),351,1
+EX-324,Placebo,PFS,Progression-Free Survival (days),142,0
+EX-325,Drug A,PFS,Progression-Free Survival (days),154,0
+EX-326,Placebo,PFS,Progression-Free Survival (days),169,1
+EX-327,Drug A,PFS,Progression-Free Survival (days),191,0
+EX-328,Placebo,PFS,Progression-Free Survival (days),9,0
+EX-329,Drug A,PFS,Progression-Free Survival (days),242,1
+EX-330,Placebo,PFS,Progression-Free Survival (days),127,0
+EX-331,Drug A,PFS,Progression-Free Survival (days),57,0
+EX-332,Placebo,PFS,Progression-Free Survival (days),216,0
+EX-333,Drug A,PFS,Progression-Free Survival (days),273,1
+EX-334,Placebo,PFS,Progression-Free Survival (days),254,0
+EX-335,Drug A,PFS,Progression-Free Survival (days),204,0
+EX-336,Placebo,PFS,Progression-Free Survival (days),45,0
+EX-337,Drug A,PFS,Progression-Free Survival (days),55,0
+EX-338,Placebo,PFS,Progression-Free Survival (days),59,0
+EX-339,Drug A,PFS,Progression-Free Survival (days),104,0
+EX-340,Placebo,PFS,Progression-Free Survival (days),69,0
+EX-341,Drug A,PFS,Progression-Free Survival (days),100,0
+EX-342,Placebo,PFS,Progression-Free Survival (days),276,1
+EX-343,Drug A,PFS,Progression-Free Survival (days),287,1
+EX-344,Placebo,PFS,Progression-Free Survival (days),134,1
+EX-345,Drug A,PFS,Progression-Free Survival (days),232,1
+EX-346,Placebo,PFS,Progression-Free Survival (days),37,0
+EX-347,Drug A,PFS,Progression-Free Survival (days),61,0
+EX-348,Placebo,PFS,Progression-Free Survival (days),234,0
+EX-349,Drug A,PFS,Progression-Free Survival (days),204,1
+EX-350,Placebo,PFS,Progression-Free Survival (days),180,0
+EX-351,Drug A,PFS,Progression-Free Survival (days),27,0
+EX-352,Placebo,PFS,Progression-Free Survival (days),93,0
+EX-353,Drug A,PFS,Progression-Free Survival (days),179,1
+EX-354,Placebo,PFS,Progression-Free Survival (days),173,0
+EX-355,Drug A,PFS,Progression-Free Survival (days),179,1
+EX-356,Placebo,PFS,Progression-Free Survival (days),207,1
+EX-357,Drug A,PFS,Progression-Free Survival (days),233,0
+EX-358,Placebo,PFS,Progression-Free Survival (days),43,0
+EX-359,Drug A,PFS,Progression-Free Survival (days),305,1
+EX-360,Placebo,PFS,Progression-Free Survival (days),225,1
+EX-361,Drug A,PFS,Progression-Free Survival (days),139,0
+EX-362,Placebo,PFS,Progression-Free Survival (days),159,1
+EX-363,Drug A,PFS,Progression-Free Survival (days),213,1
+EX-364,Placebo,PFS,Progression-Free Survival (days),9,0
+EX-365,Drug A,PFS,Progression-Free Survival (days),149,0
+EX-366,Placebo,PFS,Progression-Free Survival (days),1,0
+EX-367,Drug A,PFS,Progression-Free Survival (days),2,0
+EX-368,Placebo,PFS,Progression-Free Survival (days),129,0
+EX-369,Drug A,PFS,Progression-Free Survival (days),162,0
+EX-370,Placebo,PFS,Progression-Free Survival (days),282,0
+EX-371,Drug A,PFS,Progression-Free Survival (days),114,0
+EX-372,Placebo,PFS,Progression-Free Survival (days),27,0
+EX-373,Drug A,PFS,Progression-Free Survival (days),333,1
+EX-374,Placebo,PFS,Progression-Free Survival (days),181,1
+EX-375,Drug A,PFS,Progression-Free Survival (days),223,1
+EX-376,Placebo,PFS,Progression-Free Survival (days),269,1
+EX-377,Drug A,PFS,Progression-Free Survival (days),42,0
+EX-378,Placebo,PFS,Progression-Free Survival (days),30,0
+EX-379,Drug A,PFS,Progression-Free Survival (days),210,1
+EX-380,Placebo,PFS,Progression-Free Survival (days),241,1
+EX-381,Drug A,PFS,Progression-Free Survival (days),36,0
+EX-382,Placebo,PFS,Progression-Free Survival (days),200,0
+EX-383,Drug A,PFS,Progression-Free Survival (days),288,1
+EX-384,Placebo,PFS,Progression-Free Survival (days),128,1
+EX-385,Drug A,PFS,Progression-Free Survival (days),33,0
+EX-386,Placebo,PFS,Progression-Free Survival (days),38,0
+EX-387,Drug A,PFS,Progression-Free Survival (days),24,0
+EX-388,Placebo,PFS,Progression-Free Survival (days),315,1
+EX-389,Drug A,PFS,Progression-Free Survival (days),142,0
+EX-390,Placebo,PFS,Progression-Free Survival (days),131,0
+EX-391,Drug A,PFS,Progression-Free Survival (days),2,0
+EX-392,Placebo,PFS,Progression-Free Survival (days),130,1
+EX-393,Drug A,PFS,Progression-Free Survival (days),258,1
+EX-394,Placebo,PFS,Progression-Free Survival (days),246,0
+EX-395,Drug A,PFS,Progression-Free Survival (days),1,0
+EX-396,Placebo,PFS,Progression-Free Survival (days),150,0
+EX-397,Drug A,PFS,Progression-Free Survival (days),205,1
+EX-398,Placebo,PFS,Progression-Free Survival (days),20,0
+EX-399,Drug A,PFS,Progression-Free Survival (days),244,1
+EX-400,Placebo,PFS,Progression-Free Survival (days),9,0
+EX-401,Drug A,PFS,Progression-Free Survival (days),121,1
+EX-402,Placebo,PFS,Progression-Free Survival (days),17,0
+EX-403,Drug A,PFS,Progression-Free Survival (days),28,0
+EX-404,Placebo,PFS,Progression-Free Survival (days),255,1
+EX-405,Drug A,PFS,Progression-Free Survival (days),110,0
+EX-406,Placebo,PFS,Progression-Free Survival (days),6,0
+EX-407,Drug A,PFS,Progression-Free Survival (days),38,0
+EX-408,Placebo,PFS,Progression-Free Survival (days),123,1
+EX-409,Drug A,PFS,Progression-Free Survival (days),59,0
+EX-410,Placebo,PFS,Progression-Free Survival (days),33,0
+EX-411,Drug A,PFS,Progression-Free Survival (days),36,0
+EX-412,Placebo,PFS,Progression-Free Survival (days),145,1
+EX-413,Drug A,PFS,Progression-Free Survival (days),40,0
+EX-414,Placebo,PFS,Progression-Free Survival (days),147,0
+EX-415,Drug A,PFS,Progression-Free Survival (days),161,0
+EX-416,Placebo,PFS,Progression-Free Survival (days),245,1
+EX-417,Drug A,PFS,Progression-Free Survival (days),185,1
+EX-418,Placebo,PFS,Progression-Free Survival (days),28,0
+EX-419,Drug A,PFS,Progression-Free Survival (days),37,0
+EX-420,Placebo,PFS,Progression-Free Survival (days),204,0
+EX-421,Drug A,PFS,Progression-Free Survival (days),183,1
+EX-422,Placebo,PFS,Progression-Free Survival (days),277,0
+EX-423,Drug A,PFS,Progression-Free Survival (days),89,0
+EX-424,Placebo,PFS,Progression-Free Survival (days),63,0
+EX-425,Drug A,PFS,Progression-Free Survival (days),326,1
+EX-426,Placebo,PFS,Progression-Free Survival (days),29,0
+EX-427,Drug A,PFS,Progression-Free Survival (days),234,1
+EX-428,Placebo,PFS,Progression-Free Survival (days),264,1
+EX-429,Drug A,PFS,Progression-Free Survival (days),46,0
+EX-430,Placebo,PFS,Progression-Free Survival (days),165,1
+EX-431,Drug A,PFS,Progression-Free Survival (days),232,1
+EX-432,Placebo,PFS,Progression-Free Survival (days),18,0
+EX-433,Drug A,PFS,Progression-Free Survival (days),123,1
+EX-434,Placebo,PFS,Progression-Free Survival (days),107,0
+EX-435,Drug A,PFS,Progression-Free Survival (days),89,0
+EX-436,Placebo,PFS,Progression-Free Survival (days),17,0
+EX-437,Drug A,PFS,Progression-Free Survival (days),176,0
+EX-438,Placebo,PFS,Progression-Free Survival (days),19,0
+EX-439,Drug A,PFS,Progression-Free Survival (days),19,0
+EX-440,Placebo,PFS,Progression-Free Survival (days),151,0
+EX-441,Drug A,PFS,Progression-Free Survival (days),132,0
+EX-442,Placebo,PFS,Progression-Free Survival (days),118,0
+EX-443,Drug A,PFS,Progression-Free Survival (days),93,0
+EX-444,Placebo,PFS,Progression-Free Survival (days),230,0
+EX-445,Drug A,PFS,Progression-Free Survival (days),284,0
+EX-446,Placebo,PFS,Progression-Free Survival (days),87,0
+EX-447,Drug A,PFS,Progression-Free Survival (days),164,0
+EX-448,Placebo,PFS,Progression-Free Survival (days),83,0
+EX-449,Drug A,PFS,Progression-Free Survival (days),100,0
+EX-450,Placebo,PFS,Progression-Free Survival (days),43,0
+EX-451,Drug A,PFS,Progression-Free Survival (days),313,1
+EX-452,Placebo,PFS,Progression-Free Survival (days),68,0
+EX-453,Drug A,PFS,Progression-Free Survival (days),52,0
+EX-454,Placebo,PFS,Progression-Free Survival (days),82,0
+EX-455,Drug A,PFS,Progression-Free Survival (days),177,1
+EX-456,Placebo,PFS,Progression-Free Survival (days),183,1
+EX-457,Drug A,PFS,Progression-Free Survival (days),75,0
+EX-458,Placebo,PFS,Progression-Free Survival (days),127,0
+EX-459,Drug A,PFS,Progression-Free Survival (days),74,0
+EX-460,Placebo,PFS,Progression-Free Survival (days),98,0
+EX-461,Drug A,PFS,Progression-Free Survival (days),226,1
+EX-462,Placebo,PFS,Progression-Free Survival (days),130,0
+EX-463,Drug A,PFS,Progression-Free Survival (days),210,1
+EX-464,Placebo,PFS,Progression-Free Survival (days),219,1
+EX-465,Drug A,PFS,Progression-Free Survival (days),348,1
+EX-466,Placebo,PFS,Progression-Free Survival (days),15,0
+EX-467,Drug A,PFS,Progression-Free Survival (days),142,1
+EX-468,Placebo,PFS,Progression-Free Survival (days),253,1
+EX-469,Drug A,PFS,Progression-Free Survival (days),309,1
+EX-470,Placebo,PFS,Progression-Free Survival (days),268,1
+EX-471,Drug A,PFS,Progression-Free Survival (days),205,1
+EX-472,Placebo,PFS,Progression-Free Survival (days),81,0
+EX-473,Drug A,PFS,Progression-Free Survival (days),41,0
+EX-474,Placebo,PFS,Progression-Free Survival (days),207,0
+EX-475,Drug A,PFS,Progression-Free Survival (days),134,0
+EX-476,Placebo,PFS,Progression-Free Survival (days),32,0
+EX-477,Drug A,PFS,Progression-Free Survival (days),137,1
+EX-478,Placebo,PFS,Progression-Free Survival (days),29,0
+EX-479,Drug A,PFS,Progression-Free Survival (days),53,0
+EX-480,Placebo,PFS,Progression-Free Survival (days),127,0
+EX-481,Drug A,PFS,Progression-Free Survival (days),124,1
+EX-482,Placebo,PFS,Progression-Free Survival (days),100,0
+EX-483,Drug A,PFS,Progression-Free Survival (days),203,1
+EX-484,Placebo,PFS,Progression-Free Survival (days),21,0
+EX-485,Drug A,PFS,Progression-Free Survival (days),6,0
+EX-486,Placebo,PFS,Progression-Free Survival (days),57,0
+EX-487,Drug A,PFS,Progression-Free Survival (days),241,1
+EX-488,Placebo,PFS,Progression-Free Survival (days),13,0
+EX-489,Drug A,PFS,Progression-Free Survival (days),299,1
+EX-490,Placebo,PFS,Progression-Free Survival (days),69,0
+EX-491,Drug A,PFS,Progression-Free Survival (days),125,1
+EX-492,Placebo,PFS,Progression-Free Survival (days),184,1
+EX-493,Drug A,PFS,Progression-Free Survival (days),45,0
+EX-494,Placebo,PFS,Progression-Free Survival (days),24,0
+EX-495,Drug A,PFS,Progression-Free Survival (days),228,0
+EX-496,Placebo,PFS,Progression-Free Survival (days),178,1
+EX-497,Drug A,PFS,Progression-Free Survival (days),10,0
+EX-498,Placebo,PFS,Progression-Free Survival (days),1,0
+EX-499,Drug A,PFS,Progression-Free Survival (days),31,0
+EX-500,Placebo,PFS,Progression-Free Survival (days),144,1
+EX-501,Drug A,PFS,Progression-Free Survival (days),12,0
+EX-502,Placebo,PFS,Progression-Free Survival (days),8,0
+EX-503,Drug A,PFS,Progression-Free Survival (days),145,0
+EX-504,Placebo,PFS,Progression-Free Survival (days),123,0
+EX-505,Drug A,PFS,Progression-Free Survival (days),31,0
+EX-506,Placebo,PFS,Progression-Free Survival (days),47,0
+EX-507,Drug A,PFS,Progression-Free Survival (days),276,0
+EX-508,Placebo,PFS,Progression-Free Survival (days),105,0
+EX-509,Drug A,PFS,Progression-Free Survival (days),279,0
+EX-510,Placebo,PFS,Progression-Free Survival (days),49,0
+EX-511,Drug A,PFS,Progression-Free Survival (days),289,0
+EX-512,Placebo,PFS,Progression-Free Survival (days),335,1
+EX-513,Drug A,PFS,Progression-Free Survival (days),288,0
+EX-514,Placebo,PFS,Progression-Free Survival (days),181,0
+EX-515,Drug A,PFS,Progression-Free Survival (days),234,1
+EX-516,Placebo,PFS,Progression-Free Survival (days),154,1
+EX-517,Drug A,PFS,Progression-Free Survival (days),71,0
+EX-518,Placebo,PFS,Progression-Free Survival (days),149,1
+EX-519,Drug A,PFS,Progression-Free Survival (days),90,0
+EX-520,Placebo,PFS,Progression-Free Survival (days),18,0
+EX-521,Drug A,PFS,Progression-Free Survival (days),147,1
+EX-522,Placebo,PFS,Progression-Free Survival (days),150,0
+EX-523,Drug A,PFS,Progression-Free Survival (days),30,0
+EX-524,Placebo,PFS,Progression-Free Survival (days),20,0
+EX-525,Drug A,PFS,Progression-Free Survival (days),162,1
+EX-526,Placebo,PFS,Progression-Free Survival (days),14,0
+EX-527,Drug A,PFS,Progression-Free Survival (days),12,0
+EX-528,Placebo,PFS,Progression-Free Survival (days),163,0
+EX-529,Drug A,PFS,Progression-Free Survival (days),17,0
+EX-530,Placebo,PFS,Progression-Free Survival (days),63,0
+EX-531,Drug A,PFS,Progression-Free Survival (days),268,1
+EX-532,Placebo,PFS,Progression-Free Survival (days),66,0
+EX-533,Drug A,PFS,Progression-Free Survival (days),222,1
+EX-534,Placebo,PFS,Progression-Free Survival (days),282,0
+EX-535,Drug A,PFS,Progression-Free Survival (days),104,0
+EX-536,Placebo,PFS,Progression-Free Survival (days),13,0
+EX-537,Drug A,PFS,Progression-Free Survival (days),1,0
+EX-538,Placebo,PFS,Progression-Free Survival (days),133,0
+EX-539,Drug A,PFS,Progression-Free Survival (days),16,0
+EX-540,Placebo,PFS,Progression-Free Survival (days),55,0
+EX-541,Drug A,PFS,Progression-Free Survival (days),132,0
+EX-542,Placebo,PFS,Progression-Free Survival (days),58,0
+EX-543,Drug A,PFS,Progression-Free Survival (days),49,0
+EX-544,Placebo,PFS,Progression-Free Survival (days),140,0
+EX-545,Drug A,PFS,Progression-Free Survival (days),100,0
+EX-546,Placebo,PFS,Progression-Free Survival (days),16,0
+EX-547,Drug A,PFS,Progression-Free Survival (days),188,1
+EX-548,Placebo,PFS,Progression-Free Survival (days),179,0
+EX-549,Drug A,PFS,Progression-Free Survival (days),210,1
+EX-550,Placebo,PFS,Progression-Free Survival (days),191,0
+EX-551,Drug A,PFS,Progression-Free Survival (days),105,0
+EX-552,Placebo,PFS,Progression-Free Survival (days),18,0
+EX-553,Drug A,PFS,Progression-Free Survival (days),301,1
+EX-554,Placebo,PFS,Progression-Free Survival (days),94,0
+EX-555,Drug A,PFS,Progression-Free Survival (days),180,0
+EX-556,Placebo,PFS,Progression-Free Survival (days),303,1
+EX-557,Drug A,PFS,Progression-Free Survival (days),233,0
+EX-558,Placebo,PFS,Progression-Free Survival (days),174,0
+EX-559,Drug A,PFS,Progression-Free Survival (days),165,0
+EX-560,Placebo,PFS,Progression-Free Survival (days),244,0
+EX-561,Drug A,PFS,Progression-Free Survival (days),234,1
+EX-562,Placebo,PFS,Progression-Free Survival (days),67,0
+EX-563,Drug A,PFS,Progression-Free Survival (days),22,0
+EX-564,Placebo,PFS,Progression-Free Survival (days),92,0
+EX-565,Drug A,PFS,Progression-Free Survival (days),69,0
+EX-566,Placebo,PFS,Progression-Free Survival (days),127,1
+EX-567,Drug A,PFS,Progression-Free Survival (days),34,0
+EX-568,Placebo,PFS,Progression-Free Survival (days),147,1
+EX-569,Drug A,PFS,Progression-Free Survival (days),140,1
+EX-570,Placebo,PFS,Progression-Free Survival (days),107,0
+EX-571,Drug A,PFS,Progression-Free Survival (days),35,0
+EX-572,Placebo,PFS,Progression-Free Survival (days),71,0
+EX-573,Drug A,PFS,Progression-Free Survival (days),226,1
+EX-574,Placebo,PFS,Progression-Free Survival (days),21,0
+EX-575,Drug A,PFS,Progression-Free Survival (days),154,0
+EX-576,Placebo,PFS,Progression-Free Survival (days),1,0
+EX-577,Drug A,PFS,Progression-Free Survival (days),240,1
+EX-578,Placebo,PFS,Progression-Free Survival (days),218,1
+EX-579,Drug A,PFS,Progression-Free Survival (days),26,0
+EX-580,Placebo,PFS,Progression-Free Survival (days),109,0
+EX-581,Drug A,PFS,Progression-Free Survival (days),2,0
+EX-582,Placebo,PFS,Progression-Free Survival (days),307,1
+EX-583,Drug A,PFS,Progression-Free Survival (days),129,0
+EX-584,Placebo,PFS,Progression-Free Survival (days),2,0
+EX-585,Drug A,PFS,Progression-Free Survival (days),301,1

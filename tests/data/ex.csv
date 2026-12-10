@@ -1,0 +1,719 @@
+USUBJID,EXTRT,EXDOSE,EXDOSU,EXSTDY,EXENDY
+EX-001,Drug A,100,mg,1,28
+EX-002,Placebo,0,mg,1,25
+EX-002,Placebo,0,mg,26,28
+EX-003,Drug A,100,mg,1,28
+EX-004,Placebo,0,mg,1,28
+EX-005,Drug A,100,mg,1,28
+EX-006,Placebo,0,mg,1,16
+EX-006,Placebo,0,mg,17,28
+EX-007,Drug A,100,mg,1,5
+EX-008,Placebo,0,mg,1,28
+EX-009,Drug A,100,mg,1,21
+EX-010,Placebo,0,mg,1,17
+EX-011,Drug A,100,mg,1,6
+EX-012,Placebo,0,mg,1,23
+EX-012,Placebo,0,mg,24,28
+EX-013,Drug A,100,mg,1,28
+EX-014,Placebo,0,mg,1,28
+EX-015,Drug A,100,mg,1,28
+EX-016,Placebo,0,mg,1,16
+EX-016,Placebo,0,mg,17,28
+EX-017,Drug A,100,mg,1,9
+EX-017,Drug A,50,mg,10,22
+EX-018,Placebo,0,mg,1,28
+EX-019,Drug A,100,mg,1,28
+EX-020,Placebo,0,mg,1,14
+EX-021,Drug A,100,mg,1,28
+EX-022,Placebo,0,mg,1,28
+EX-023,Drug A,100,mg,1,28
+EX-024,Placebo,0,mg,1,14
+EX-025,Drug A,100,mg,1,19
+EX-025,Drug A,50,mg,20,28
+EX-026,Placebo,0,mg,1,28
+EX-027,Drug A,100,mg,1,28
+EX-028,Placebo,0,mg,1,28
+EX-029,Drug A,100,mg,1,28
+EX-030,Placebo,0,mg,1,6
+EX-030,Placebo,0,mg,7,28
+EX-031,Drug A,100,mg,1,28
+EX-032,Placebo,0,mg,1,20
+EX-032,Placebo,0,mg,21,28
+EX-033,Drug A,100,mg,1,16
+EX-033,Drug A,50,mg,17,28
+EX-034,Placebo,0,mg,1,28
+EX-035,Drug A,100,mg,1,28
+EX-036,Placebo,0,mg,1,14
+EX-036,Placebo,0,mg,15,28
+EX-037,Drug A,100,mg,1,14
+EX-038,Placebo,0,mg,1,5
+EX-038,Placebo,0,mg,6,28
+EX-039,Drug A,100,mg,1,9
+EX-040,Placebo,0,mg,1,17
+EX-040,Placebo,0,mg,18,28
+EX-041,Drug A,100,mg,1,7
+EX-041,Drug A,50,mg,8,28
+EX-042,Placebo,0,mg,1,21
+EX-042,Placebo,0,mg,22,28
+EX-043,Drug A,100,mg,1,28
+EX-044,Placebo,0,mg,1,10
+EX-044,Placebo,0,mg,11,28
+EX-045,Drug A,100,mg,1,21
+EX-046,Placebo,0,mg,1,28
+EX-047,Drug A,100,mg,1,28
+EX-048,Placebo,0,mg,1,19
+EX-048,Placebo,0,mg,20,28
+EX-049,Drug A,100,mg,1,28
+EX-050,Placebo,0,mg,1,28
+EX-051,Drug A,100,mg,1,28
+EX-052,Placebo,0,mg,1,7
+EX-052,Placebo,0,mg,8,28
+EX-053,Drug A,100,mg,1,28
+EX-054,Placebo,0,mg,1,28
+EX-055,Drug A,100,mg,1,5
+EX-056,Placebo,0,mg,1,28
+EX-057,Drug A,100,mg,1,28
+EX-058,Placebo,0,mg,1,28
+EX-059,Drug A,100,mg,1,28
+EX-060,Placebo,0,mg,1,28
+EX-061,Drug A,100,mg,1,28
+EX-062,Placebo,0,mg,1,16
+EX-062,Placebo,0,mg,17,28
+EX-063,Drug A,100,mg,1,17
+EX-063,Drug A,50,mg,18,28
+EX-064,Placebo,0,mg,1,28
+EX-065,Drug A,100,mg,1,17
+EX-066,Placebo,0,mg,1,28
+EX-067,Drug A,100,mg,1,28
+EX-068,Placebo,0,mg,1,16
+EX-068,Placebo,0,mg,17,28
+EX-069,Drug A,100,mg,1,28
+EX-070,Placebo,0,mg,1,7
+EX-070,Placebo,0,mg,8,28
+EX-071,Drug A,100,mg,1,17
+EX-071,Drug A,50,mg,18,28
+EX-072,Placebo,0,mg,1,28
+EX-073,Drug A,100,mg,1,28
+EX-074,Placebo,0,mg,1,28
+EX-075,Drug A,100,mg,1,28
+EX-076,Placebo,0,mg,1,28
+EX-077,Drug A,100,mg,1,28
+EX-078,Placebo,0,mg,1,28
+EX-079,Drug A,100,mg,1,28
+EX-080,Placebo,0,mg,1,28
+EX-081,Drug A,100,mg,1,28
+EX-082,Placebo,0,mg,1,14
+EX-082,Placebo,0,mg,15,28
+EX-083,Drug A,100,mg,1,28
+EX-084,Placebo,0,mg,1,16
+EX-085,Drug A,100,mg,1,28
+EX-086,Placebo,0,mg,1,28
+EX-087,Drug A,100,mg,1,25
+EX-088,Placebo,0,mg,1,18
+EX-088,Placebo,0,mg,19,28
+EX-089,Drug A,100,mg,1,28
+EX-090,Placebo,0,mg,1,28
+EX-091,Drug A,100,mg,1,28
+EX-092,Placebo,0,mg,1,9
+EX-092,Placebo,0,mg,10,28
+EX-093,Drug A,100,mg,1,11
+EX-094,Placebo,0,mg,1,7
+EX-095,Drug A,100,mg,1,11
+EX-096,Placebo,0,mg,1,8
+EX-096,Placebo,0,mg,9,17
+EX-097,Drug A,100,mg,1,28
+EX-098,Placebo,0,mg,1,28
+EX-099,Drug A,100,mg,1,14
+EX-100,Placebo,0,mg,1,28
+EX-101,Drug A,100,mg,1,15
+EX-102,Placebo,0,mg,1,28
+EX-103,Drug A,100,mg,1,28
+EX-104,Placebo,0,mg,1,20
+EX-105,Drug A,100,mg,1,20
+EX-105,Drug A,50,mg,21,28
+EX-106,Placebo,0,mg,1,15
+EX-106,Placebo,0,mg,16,28
+EX-107,Drug A,100,mg,1,28
+EX-108,Placebo,0,mg,1,28
+EX-109,Drug A,100,mg,1,28
+EX-110,Placebo,0,mg,1,7
+EX-110,Placebo,0,mg,8,28
+EX-111,Drug A,100,mg,1,10
+EX-112,Placebo,0,mg,1,13
+EX-113,Drug A,100,mg,1,28
+EX-114,Placebo,0,mg,1,28
+EX-115,Drug A,100,mg,1,28
+EX-116,Placebo,0,mg,1,9
+EX-117,Drug A,100,mg,1,18
+EX-118,Placebo,0,mg,1,20
+EX-118,Placebo,0,mg,21,28
+EX-119,Drug A,100,mg,1,28
+EX-120,Placebo,0,mg,1,28
+EX-121,Drug A,100,mg,1,4
+EX-122,Placebo,0,mg,1,28
+EX-123,Drug A,100,mg,1,15
+EX-124,Placebo,0,mg,1,28
+EX-125,Drug A,100,mg,1,19
+EX-125,Drug A,50,mg,20,28
+EX-126,Placebo,0,mg,1,28
+EX-127,Drug A,100,mg,1,25
+EX-127,Drug A,50,mg,26,28
+EX-128,Placebo,0,mg,1,28
+EX-129,Drug A,100,mg,1,28
+EX-130,Placebo,0,mg,1,9
+EX-130,Placebo,0,mg,10,28
+EX-131,Drug A,100,mg,1,28
+EX-132,Placebo,0,mg,1,28
+EX-133,Drug A,100,mg,1,6
+EX-134,Placebo,0,mg,1,16
+EX-135,Drug A,100,mg,1,19
+EX-135,Drug A,50,mg,20,28
+EX-136,Placebo,0,mg,1,28
+EX-137,Drug A,100,mg,1,28
+EX-138,Placebo,0,mg,1,28
+EX-139,Drug A,100,mg,1,24
+EX-140,Placebo,0,mg,1,28
+EX-141,Drug A,100,mg,1,28
+EX-142,Placebo,0,mg,1,23
+EX-143,Drug A,100,mg,1,15
+EX-143,Drug A,50,mg,16,28
+EX-144,Placebo,0,mg,1,28
+EX-145,Drug A,100,mg,1,28
+EX-146,Placebo,0,mg,1,12
+EX-146,Placebo,0,mg,13,28
+EX-147,Drug A,100,mg,1,6
+EX-147,Drug A,50,mg,7,28
+EX-148,Placebo,0,mg,1,17
+EX-148,Placebo,0,mg,18,28
+EX-149,Drug A,100,mg,1,6
+EX-149,Drug A,50,mg,7,28
+EX-150,Placebo,0,mg,1,10
+EX-150,Placebo,0,mg,11,20
+EX-151,Drug A,100,mg,1,19
+EX-151,Drug A,50,mg,20,28
+EX-152,Placebo,0,mg,1,9
+EX-152,Placebo,0,mg,10,28
+EX-153,Drug A,100,mg,1,28
+EX-154,Placebo,0,mg,1,28
+EX-155,Drug A,100,mg,1,28
+EX-156,Placebo,0,mg,1,28
+EX-157,Drug A,100,mg,1,28
+EX-158,Placebo,0,mg,1,28
+EX-159,Drug A,100,mg,1,9
+EX-160,Placebo,0,mg,1,28
+EX-161,Drug A,100,mg,1,28
+EX-162,Placebo,0,mg,1,28
+EX-163,Drug A,100,mg,1,28
+EX-164,Placebo,0,mg,1,28
+EX-165,Drug A,100,mg,1,28
+EX-166,Placebo,0,mg,1,28
+EX-167,Drug A,100,mg,1,28
+EX-168,Placebo,0,mg,1,16
+EX-168,Placebo,0,mg,17,28
+EX-169,Drug A,100,mg,1,28
+EX-170,Placebo,0,mg,1,28
+EX-171,Drug A,100,mg,1,28
+EX-172,Placebo,0,mg,1,25
+EX-173,Drug A,100,mg,1,28
+EX-174,Placebo,0,mg,1,28
+EX-175,Drug A,100,mg,1,11
+EX-176,Placebo,0,mg,1,28
+EX-177,Drug A,100,mg,1,28
+EX-178,Placebo,0,mg,1,28
+EX-179,Drug A,100,mg,1,28
+EX-180,Placebo,0,mg,1,28
+EX-181,Drug A,100,mg,1,5
+EX-181,Drug A,50,mg,6,22
+EX-182,Placebo,0,mg,1,28
+EX-183,Drug A,100,mg,1,28
+EX-184,Placebo,0,mg,1,18
+EX-184,Placebo,0,mg,19,28
+EX-185,Drug A,100,mg,1,28
+EX-186,Placebo,0,mg,1,19
+EX-186,Placebo,0,mg,20,28
+EX-187,Drug A,100,mg,1,28
+EX-188,Placebo,0,mg,1,28
+EX-189,Drug A,100,mg,1,28
+EX-190,Placebo,0,mg,1,28
+EX-191,Drug A,100,mg,1,25
+EX-191,Drug A,50,mg,26,28
+EX-192,Placebo,0,mg,1,28
+EX-193,Drug A,100,mg,1,28
+EX-194,Placebo,0,mg,1,28
+EX-195,Drug A,100,mg,1,28
+EX-196,Placebo,0,mg,1,28
+EX-197,Drug A,100,mg,1,25
+EX-197,Drug A,50,mg,26,28
+EX-198,Placebo,0,mg,1,28
+EX-199,Drug A,100,mg,1,28
+EX-200,Placebo,0,mg,1,28
+EX-201,Drug A,100,mg,1,28
+EX-202,Placebo,0,mg,1,28
+EX-203,Drug A,100,mg,1,28
+EX-204,Placebo,0,mg,1,28
+EX-205,Drug A,100,mg,1,9
+EX-205,Drug A,50,mg,10,12
+EX-206,Placebo,0,mg,1,28
+EX-207,Drug A,100,mg,1,5
+EX-208,Placebo,0,mg,1,8
+EX-208,Placebo,0,mg,9,28
+EX-209,Drug A,100,mg,1,17
+EX-209,Drug A,50,mg,18,28
+EX-210,Placebo,0,mg,1,28
+EX-211,Drug A,100,mg,1,4
+EX-212,Placebo,0,mg,1,28
+EX-213,Drug A,100,mg,1,28
+EX-214,Placebo,0,mg,1,28
+EX-215,Drug A,100,mg,1,4
+EX-216,Placebo,0,mg,1,28
+EX-217,Drug A,100,mg,1,14
+EX-217,Drug A,50,mg,15,19
+EX-218,Placebo,0,mg,1,28
+EX-219,Drug A,100,mg,1,3
+EX-220,Placebo,0,mg,1,28
+EX-221,Drug A,100,mg,1,7
+EX-221,Drug A,50,mg,8,28
+EX-222,Placebo,0,mg,1,13
+EX-223,Drug A,100,mg,1,28
+EX-224,Placebo,0,mg,1,28
+EX-225,Drug A,100,mg,1,11
+EX-225,Drug A,50,mg,12,18
+EX-226,Placebo,0,mg,1,28
+EX-227,Drug A,100,mg,1,28
+EX-228,Placebo,0,mg,1,23
+EX-228,Placebo,0,mg,24,28
+EX-229,Drug A,100,mg,1,28
+EX-230,Placebo,0,mg,1,6
+EX-231,Drug A,100,mg,1,5
+EX-231,Drug A,50,mg,6,28
+EX-232,Placebo,0,mg,1,28
+EX-233,Drug A,100,mg,1,19
+EX-233,Drug A,50,mg,20,28
+EX-234,Placebo,0,mg,1,28
+EX-235,Drug A,100,mg,1,28
+EX-236,Placebo,0,mg,1,6
+EX-236,Placebo,0,mg,7,28
+EX-237,Drug A,100,mg,1,28
+EX-238,Placebo,0,mg,1,28
+EX-239,Drug A,100,mg,1,24
+EX-240,Placebo,0,mg,1,16
+EX-240,Placebo,0,mg,17,28
+EX-241,Drug A,100,mg,1,28
+EX-242,Placebo,0,mg,1,28
+EX-243,Drug A,100,mg,1,28
+EX-244,Placebo,0,mg,1,28
+EX-245,Drug A,100,mg,1,19
+EX-245,Drug A,50,mg,20,28
+EX-246,Placebo,0,mg,1,13
+EX-247,Drug A,100,mg,1,28
+EX-248,Placebo,0,mg,1,28
+EX-249,Drug A,100,mg,1,28
+EX-250,Placebo,0,mg,1,28
+EX-251,Drug A,100,mg,1,19
+EX-251,Drug A,50,mg,20,28
+EX-252,Placebo,0,mg,1,18
+EX-252,Placebo,0,mg,19,28
+EX-253,Drug A,100,mg,1,28
+EX-254,Placebo,0,mg,1,28
+EX-255,Drug A,100,mg,1,28
+EX-256,Placebo,0,mg,1,28
+EX-257,Drug A,100,mg,1,3
+EX-258,Placebo,0,mg,1,20
+EX-258,Placebo,0,mg,21,28
+EX-259,Drug A,100,mg,1,15
+EX-259,Drug A,50,mg,16,23
+EX-260,Placebo,0,mg,1,28
+EX-261,Drug A,100,mg,1,28
+EX-262,Placebo,0,mg,1,28
+EX-263,Drug A,100,mg,1,28
+EX-264,Placebo,0,mg,1,28
+EX-265,Drug A,100,mg,1,28
+EX-266,Placebo,0,mg,1,25
+EX-266,Placebo,0,mg,26,28
+EX-267,Drug A,100,mg,1,28
+EX-268,Placebo,0,mg,1,16
+EX-268,Placebo,0,mg,17,28
+EX-269,Drug A,100,mg,1,10
+EX-269,Drug A,50,mg,11,28
+EX-270,Placebo,0,mg,1,28
+EX-271,Drug A,100,mg,1,28
+EX-272,Placebo,0,mg,1,28
+EX-273,Drug A,100,mg,1,28
+EX-274,Placebo,0,mg,1,17
+EX-274,Placebo,0,mg,18,28
+EX-275,Drug A,100,mg,1,28
+EX-276,Placebo,0,mg,1,28
+EX-277,Drug A,100,mg,1,28
+EX-278,Placebo,0,mg,1,28
+EX-279,Drug A,100,mg,1,28
+EX-280,Placebo,0,mg,1,14
+EX-280,Placebo,0,mg,15,28
+EX-281,Drug A,100,mg,1,28
+EX-282,Placebo,0,mg,1,17
+EX-282,Placebo,0,mg,18,28
+EX-283,Drug A,100,mg,1,8
+EX-284,Placebo,0,mg,1,28
+EX-285,Drug A,100,mg,1,28
+EX-286,Placebo,0,mg,1,28
+EX-287,Drug A,100,mg,1,12
+EX-287,Drug A,50,mg,13,28
+EX-288,Placebo,0,mg,1,28
+EX-289,Drug A,100,mg,1,28
+EX-290,Placebo,0,mg,1,28
+EX-291,Drug A,100,mg,1,21
+EX-292,Placebo,0,mg,1,28
+EX-293,Drug A,100,mg,1,11
+EX-294,Placebo,0,mg,1,28
+EX-295,Drug A,100,mg,1,28
+EX-296,Placebo,0,mg,1,6
+EX-296,Placebo,0,mg,7,28
+EX-297,Drug A,100,mg,1,7
+EX-297,Drug A,50,mg,8,28
+EX-298,Placebo,0,mg,1,3
+EX-299,Drug A,100,mg,1,28
+EX-300,Placebo,0,mg,1,28
+EX-301,Drug A,100,mg,1,28
+EX-302,Placebo,0,mg,1,28
+EX-303,Drug A,100,mg,1,28
+EX-304,Placebo,0,mg,1,28
+EX-305,Drug A,100,mg,1,21
+EX-306,Placebo,0,mg,1,28
+EX-307,Drug A,100,mg,1,28
+EX-308,Placebo,0,mg,1,28
+EX-309,Drug A,100,mg,1,21
+EX-310,Placebo,0,mg,1,28
+EX-311,Drug A,100,mg,1,28
+EX-312,Placebo,0,mg,1,28
+EX-313,Drug A,100,mg,1,28
+EX-314,Placebo,0,mg,1,13
+EX-315,Drug A,100,mg,1,28
+EX-316,Placebo,0,mg,1,28
+EX-317,Drug A,100,mg,1,28
+EX-318,Placebo,0,mg,1,24
+EX-319,Drug A,100,mg,1,28
+EX-320,Placebo,0,mg,1,6
+EX-321,Drug A,100,mg,1,21
+EX-321,Drug A,50,mg,22,28
+EX-322,Placebo,0,mg,1,28
+EX-323,Drug A,100,mg,1,3
+EX-324,Placebo,0,mg,1,28
+EX-325,Drug A,100,mg,1,17
+EX-326,Placebo,0,mg,1,28
+EX-327,Drug A,100,mg,1,16
+EX-327,Drug A,50,mg,17,28
+EX-328,Placebo,0,mg,1,28
+EX-329,Drug A,100,mg,1,28
+EX-330,Placebo,0,mg,1,28
+EX-331,Drug A,100,mg,1,6
+EX-331,Drug A,50,mg,7,28
+EX-332,Placebo,0,mg,1,28
+EX-333,Drug A,100,mg,1,28
+EX-334,Placebo,0,mg,1,28
+EX-335,Drug A,100,mg,1,28
+EX-336,Placebo,0,mg,1,28
+EX-337,Drug A,100,mg,1,28
+EX-338,Placebo,0,mg,1,28
+EX-339,Drug A,100,mg,1,22
+EX-339,Drug A,50,mg,23,28
+EX-340,Placebo,0,mg,1,28
+EX-341,Drug A,100,mg,1,28
+EX-342,Placebo,0,mg,1,28
+EX-343,Drug A,100,mg,1,12
+EX-343,Drug A,50,mg,13,28
+EX-344,Placebo,0,mg,1,7
+EX-344,Placebo,0,mg,8,18
+EX-345,Drug A,100,mg,1,28
+EX-346,Placebo,0,mg,1,28
+EX-347,Drug A,100,mg,1,28
+EX-348,Placebo,0,mg,1,14
+EX-349,Drug A,100,mg,1,28
+EX-350,Placebo,0,mg,1,7
+EX-350,Placebo,0,mg,8,28
+EX-351,Drug A,100,mg,1,12
+EX-351,Drug A,50,mg,13,28
+EX-352,Placebo,0,mg,1,28
+EX-353,Drug A,100,mg,1,28
+EX-354,Placebo,0,mg,1,28
+EX-355,Drug A,100,mg,1,28
+EX-356,Placebo,0,mg,1,10
+EX-356,Placebo,0,mg,11,28
+EX-357,Drug A,100,mg,1,28
+EX-358,Placebo,0,mg,1,15
+EX-358,Placebo,0,mg,16,28
+EX-359,Drug A,100,mg,1,28
+EX-360,Placebo,0,mg,1,9
+EX-360,Placebo,0,mg,10,28
+EX-361,Drug A,100,mg,1,28
+EX-362,Placebo,0,mg,1,28
+EX-363,Drug A,100,mg,1,17
+EX-364,Placebo,0,mg,1,28
+EX-365,Drug A,100,mg,1,28
+EX-366,Placebo,0,mg,1,28
+EX-367,Drug A,100,mg,1,20
+EX-367,Drug A,50,mg,21,28
+EX-368,Placebo,0,mg,1,24
+EX-368,Placebo,0,mg,25,28
+EX-369,Drug A,100,mg,1,28
+EX-370,Placebo,0,mg,1,21
+EX-371,Drug A,100,mg,1,28
+EX-372,Placebo,0,mg,1,25
+EX-372,Placebo,0,mg,26,28
+EX-373,Drug A,100,mg,1,28
+EX-374,Placebo,0,mg,1,28
+EX-375,Drug A,100,mg,1,28
+EX-376,Placebo,0,mg,1,28
+EX-377,Drug A,100,mg,1,9
+EX-378,Placebo,0,mg,1,28
+EX-379,Drug A,100,mg,1,28
+EX-380,Placebo,0,mg,1,28
+EX-381,Drug A,100,mg,1,20
+EX-382,Placebo,0,mg,1,28
+EX-383,Drug A,100,mg,1,28
+EX-384,Placebo,0,mg,1,28
+EX-385,Drug A,100,mg,1,28
+EX-386,Placebo,0,mg,1,28
+EX-387,Drug A,100,mg,1,12
+EX-387,Drug A,50,mg,13,22
+EX-388,Placebo,0,mg,1,28
+EX-389,Drug A,100,mg,1,28
+EX-390,Placebo,0,mg,1,28
+EX-391,Drug A,100,mg,1,10
+EX-392,Placebo,0,mg,1,20
+EX-392,Placebo,0,mg,21,28
+EX-393,Drug A,100,mg,1,28
+EX-394,Placebo,0,mg,1,28
+EX-395,Drug A,100,mg,1,22
+EX-396,Placebo,0,mg,1,24
+EX-396,Placebo,0,mg,25,28
+EX-397,Drug A,100,mg,1,28
+EX-398,Placebo,0,mg,1,28
+EX-399,Drug A,100,mg,1,28
+EX-400,Placebo,0,mg,1,15
+EX-400,Placebo,0,mg,16,28
+EX-401,Drug A,100,mg,1,28
+EX-402,Placebo,0,mg,1,28
+EX-403,Drug A,100,mg,1,28
+EX-404,Placebo,0,mg,1,28
+EX-405,Drug A,100,mg,1,22
+EX-405,Drug A,50,mg,23,28
+EX-406,Placebo,0,mg,1,11
+EX-406,Placebo,0,mg,12,28
+EX-407,Drug A,100,mg,1,28
+EX-408,Placebo,0,mg,1,28
+EX-409,Drug A,100,mg,1,16
+EX-410,Placebo,0,mg,1,28
+EX-411,Drug A,100,mg,1,5
+EX-411,Drug A,50,mg,6,28
+EX-412,Placebo,0,mg,1,7
+EX-412,Placebo,0,mg,8,28
+EX-413,Drug A,100,mg,1,28
+EX-414,Placebo,0,mg,1,28
+EX-415,Drug A,100,mg,1,28
+EX-416,Placebo,0,mg,1,11
+EX-416,Placebo,0,mg,12,26
+EX-417,Drug A,100,mg,1,28
+EX-418,Placebo,0,mg,1,28
+EX-419,Drug A,100,mg,1,28
+EX-420,Placebo,0,mg,1,28
+EX-421,Drug A,100,mg,1,20
+EX-422,Placebo,0,mg,1,28
+EX-423,Drug A,100,mg,1,28
+EX-424,Placebo,0,mg,1,26
+EX-425,Drug A,100,mg,1,9
+EX-425,Drug A,50,mg,10,28
+EX-426,Placebo,0,mg,1,28
+EX-427,Drug A,100,mg,1,28
+EX-428,Placebo,0,mg,1,15
+EX-429,Drug A,100,mg,1,28
+EX-430,Placebo,0,mg,1,28
+EX-431,Drug A,100,mg,1,28
+EX-432,Placebo,0,mg,1,28
+EX-433,Drug A,100,mg,1,28
+EX-434,Placebo,0,mg,1,3
+EX-435,Drug A,100,mg,1,28
+EX-436,Placebo,0,mg,1,28
+EX-437,Drug A,100,mg,1,28
+EX-438,Placebo,0,mg,1,28
+EX-439,Drug A,100,mg,1,28
+EX-440,Placebo,0,mg,1,25
+EX-441,Drug A,100,mg,1,4
+EX-442,Placebo,0,mg,1,5
+EX-442,Placebo,0,mg,6,26
+EX-443,Drug A,100,mg,1,21
+EX-443,Drug A,50,mg,22,28
+EX-444,Placebo,0,mg,1,28
+EX-445,Drug A,100,mg,1,28
+EX-446,Placebo,0,mg,1,8
+EX-447,Drug A,100,mg,1,28
+EX-448,Placebo,0,mg,1,28
+EX-449,Drug A,100,mg,1,28
+EX-450,Placebo,0,mg,1,28
+EX-451,Drug A,100,mg,1,6
+EX-451,Drug A,50,mg,7,28
+EX-452,Placebo,0,mg,1,28
+EX-453,Drug A,100,mg,1,28
+EX-454,Placebo,0,mg,1,28
+EX-455,Drug A,100,mg,1,13
+EX-455,Drug A,50,mg,14,28
+EX-456,Placebo,0,mg,1,17
+EX-456,Placebo,0,mg,18,28
+EX-457,Drug A,100,mg,1,11
+EX-458,Placebo,0,mg,1,21
+EX-459,Drug A,100,mg,1,28
+EX-460,Placebo,0,mg,1,28
+EX-461,Drug A,100,mg,1,9
+EX-462,Placebo,0,mg,1,28
+EX-463,Drug A,100,mg,1,28
+EX-464,Placebo,0,mg,1,28
+EX-465,Drug A,100,mg,1,5
+EX-466,Placebo,0,mg,1,28
+EX-467,Drug A,100,mg,1,28
+EX-468,Placebo,0,mg,1,28
+EX-469,Drug A,100,mg,1,5
+EX-469,Drug A,50,mg,6,28
+EX-470,Placebo,0,mg,1,28
+EX-471,Drug A,100,mg,1,8
+EX-471,Drug A,50,mg,9,16
+EX-472,Placebo,0,mg,1,28
+EX-473,Drug A,100,mg,1,21
+EX-473,Drug A,50,mg,22,28
+EX-474,Placebo,0,mg,1,28
+EX-475,Drug A,100,mg,1,22
+EX-475,Drug A,50,mg,23,28
+EX-476,Placebo,0,mg,1,28
+EX-477,Drug A,100,mg,1,19
+EX-478,Placebo,0,mg,1,28
+EX-479,Drug A,100,mg,1,9
+EX-479,Drug A,50,mg,10,28
+EX-480,Placebo,0,mg,1,28
+EX-481,Drug A,100,mg,1,28
+EX-482,Placebo,0,mg,1,24
+EX-482,Placebo,0,mg,25,28
+EX-483,Drug A,100,mg,1,11
+EX-483,Drug A,50,mg,12,28
+EX-484,Placebo,0,mg,1,28
+EX-485,Drug A,100,mg,1,25
+EX-486,Placebo,0,mg,1,28
+EX-487,Drug A,100,mg,1,14
+EX-487,Drug A,50,mg,15,28
+EX-488,Placebo,0,mg,1,28
+EX-489,Drug A,100,mg,1,10
+EX-489,Drug A,50,mg,11,28
+EX-490,Placebo,0,mg,1,25
+EX-491,Drug A,100,mg,1,4
+EX-492,Placebo,0,mg,1,28
+EX-493,Drug A,100,mg,1,17
+EX-493,Drug A,50,mg,18,28
+EX-494,Placebo,0,mg,1,28
+EX-495,Drug A,100,mg,1,28
+EX-496,Placebo,0,mg,1,28
+EX-497,Drug A,100,mg,1,28
+EX-498,Placebo,0,mg,1,28
+EX-499,Drug A,100,mg,1,8
+EX-500,Placebo,0,mg,1,28
+EX-501,Drug A,100,mg,1,28
+EX-502,Placebo,0,mg,1,28
+EX-503,Drug A,100,mg,1,28
+EX-504,Placebo,0,mg,1,11
+EX-505,Drug A,100,mg,1,10
+EX-505,Drug A,50,mg,11,28
+EX-506,Placebo,0,mg,1,28
+EX-507,Drug A,100,mg,1,13
+EX-508,Placebo,0,mg,1,28
+EX-509,Drug A,100,mg,1,17
+EX-510,Placebo,0,mg,1,16
+EX-510,Placebo,0,mg,17,28
+EX-511,Drug A,100,mg,1,28
+EX-512,Placebo,0,mg,1,28
+EX-513,Drug A,100,mg,1,28
+EX-514,Placebo,0,mg,1,28
+EX-515,Drug A,100,mg,1,28
+EX-516,Placebo,0,mg,1,28
+EX-517,Drug A,100,mg,1,19
+EX-518,Placebo,0,mg,1,19
+EX-518,Placebo,0,mg,20,26
+EX-519,Drug A,100,mg,1,28
+EX-520,Placebo,0,mg,1,10
+EX-520,Placebo,0,mg,11,28
+EX-521,Drug A,100,mg,1,28
+EX-522,Placebo,0,mg,1,13
+EX-522,Placebo,0,mg,14,28
+EX-523,Drug A,100,mg,1,28
+EX-524,Placebo,0,mg,1,28
+EX-525,Drug A,100,mg,1,28
+EX-526,Placebo,0,mg,1,28
+EX-527,Drug A,100,mg,1,23
+EX-528,Placebo,0,mg,1,22
+EX-528,Placebo,0,mg,23,28
+EX-529,Drug A,100,mg,1,28
+EX-530,Placebo,0,mg,1,8
+EX-530,Placebo,0,mg,9,28
+EX-531,Drug A,100,mg,1,7
+EX-532,Placebo,0,mg,1,6
+EX-533,Drug A,100,mg,1,21
+EX-533,Drug A,50,mg,22,28
+EX-534,Placebo,0,mg,1,4
+EX-535,Drug A,100,mg,1,25
+EX-535,Drug A,50,mg,26,28
+EX-536,Placebo,0,mg,1,4
+EX-537,Drug A,100,mg,1,13
+EX-538,Placebo,0,mg,1,28
+EX-539,Drug A,100,mg,1,7
+EX-539,Drug A,50,mg,8,23
+EX-540,Placebo,0,mg,1,28
+EX-541,Drug A,100,mg,1,28
+EX-542,Placebo,0,mg,1,28
+EX-543,Drug A,100,mg,1,28
+EX-544,Placebo,0,mg,1,24
+EX-544,Placebo,0,mg,25,28
+EX-545,Drug A,100,mg,1,28
+EX-546,Placebo,0,mg,1,14
+EX-546,Placebo,0,mg,15,28
+EX-547,Drug A,100,mg,1,28
+EX-548,Placebo,0,mg,1,28
+EX-549,Drug A,100,mg,1,28
+EX-550,Placebo,0,mg,1,9
+EX-551,Drug A,100,mg,1,28
+EX-552,Placebo,0,mg,1,28
+EX-553,Drug A,100,mg,1,20
+EX-553,Drug A,50,mg,21,28
+EX-554,Placebo,0,mg,1,28
+EX-555,Drug A,100,mg,1,22
+EX-555,Drug A,50,mg,23,28
+EX-556,Placebo,0,mg,1,28
+EX-557,Drug A,100,mg,1,28
+EX-558,Placebo,0,mg,1,28
+EX-559,Drug A,100,mg,1,28
+EX-560,Placebo,0,mg,1,28
+EX-561,Drug A,100,mg,1,19
+EX-561,Drug A,50,mg,20,28
+EX-562,Placebo,0,mg,1,18
+EX-562,Placebo,0,mg,19,28
+EX-563,Drug A,100,mg,1,28
+EX-564,Placebo,0,mg,1,28
+EX-565,Drug A,100,mg,1,28
+EX-566,Placebo,0,mg,1,20
+EX-566,Placebo,0,mg,21,28
+EX-567,Drug A,100,mg,1,3
+EX-568,Placebo,0,mg,1,28
+EX-569,Drug A,100,mg,1,8
+EX-569,Drug A,50,mg,9,11
+EX-570,Placebo,0,mg,1,28
+EX-571,Drug A,100,mg,1,12
+EX-571,Drug A,50,mg,13,28
+EX-572,Placebo,0,mg,1,10
+EX-572,Placebo,0,mg,11,28
+EX-573,Drug A,100,mg,1,28
+EX-574,Placebo,0,mg,1,10
+EX-575,Drug A,100,mg,1,7
+EX-576,Placebo,0,mg,1,9
+EX-577,Drug A,100,mg,1,7
+EX-578,Placebo,0,mg,1,19
+EX-579,Drug A,100,mg,1,28
+EX-580,Placebo,0,mg,1,8
+EX-580,Placebo,0,mg,9,17
+EX-581,Drug A,100,mg,1,28
+EX-582,Placebo,0,mg,1,28
+EX-583,Drug A,100,mg,1,28
+EX-584,Placebo,0,mg,1,28
+EX-585,Drug A,100,mg,1,28
