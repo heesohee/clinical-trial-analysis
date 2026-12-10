@@ -6,7 +6,7 @@
 
 - 파일을 올리고, 설정을 고르면, 표와 그림이 나옵니다.
 - 통계 프로그램을 따로 설치할 필요가 없습니다. Python만 있으면 됩니다.
-- 전체 분석을 보고서 한 편(Quarto)으로도 만들 수 있습니다.
+- 전체 분석을 보고서 한 편(Quarto)으로도 만들 수 있습니다. 예시 자료로 만든 보고서: <https://heesohee.github.io/clinical-trial-analysis/>
 - 예시 입력 파일이 들어 있어서 설치하자마자 실행해 볼 수 있습니다.
 
 ## 1. 설치
@@ -88,7 +88,7 @@ python3 -m streamlit run web/app.py
 quarto render report/clinical_report.qmd
 ```
 
-`report/clinical_report.html`이 만들어집니다. 그림까지 한 파일에 들어 있어서 그대로 전달할 수 있습니다. 왼쪽에 목차가 있고, 절마다 결과와 읽는 법이 나오며, "코드 보기"를 누르면 계산 코드가 펼쳐집니다.
+`report/clinical_report.html`이 만들어집니다. 예시 자료로 만든 결과는 <https://heesohee.github.io/clinical-trial-analysis/>에서 볼 수 있습니다. 그림까지 한 파일에 들어 있어서 그대로 전달할 수 있습니다. 왼쪽에 목차가 있고, 절마다 결과와 읽는 법이 나오며, "코드 보기"를 누르면 계산 코드가 펼쳐집니다.
 
 기본값은 예시 입력 파일(`examples/`)로 만듭니다. 내 자료로 만들 때는 자료 폴더와 군 이름을 바꿉니다.
 
