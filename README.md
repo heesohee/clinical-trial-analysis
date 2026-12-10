@@ -1,6 +1,6 @@
 # 임상시험 분석 도구 (clinical-trial-analysis)
 
-> Web-based clinical trial analysis toolkit in Python (Streamlit app + Quarto report). Covers disposition, demographics, exposure, adverse events, labs and vitals, liver safety screening, survival, tumor response, and pharmacokinetics from CDISC ADaM/SDTM data, with results validated against JMP Clinical.
+> Web-based clinical trial analysis toolkit in Python (Streamlit app + Quarto report). Covers disposition, demographics, exposure, adverse events, labs and vitals, liver safety screening, survival, tumor response, and pharmacokinetics from CDISC ADaM/SDTM data.
 
 임상시험 자료를 웹 화면에서 분석하는 도구 모음입니다. 임상시험 결과보고서(ICH E3)에 들어가는 분석을 Python으로 구현했고, 계산 결과를 통계 프로그램 JMP Clinical과 비교해 검증했습니다.
 

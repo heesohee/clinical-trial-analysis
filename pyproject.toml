@@ -1,7 +1,7 @@
 [project]
 name = "ctanalysis"
 version = "0.1.0"
-description = "Web-based clinical trial analysis toolkit (Streamlit app + Quarto report) for CDISC ADaM/SDTM data, validated against JMP Clinical"
+description = "Web-based clinical trial analysis toolkit (Streamlit app + Quarto report) for CDISC ADaM/SDTM data"
 requires-python = ">=3.10"
 dependencies = ["numpy", "pandas", "scipy"]
 
